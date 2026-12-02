@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdf-of-view.invalid/analysis-result-v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "analysisRunId",
+    "paperId",
+    "documentVersionId",
+    "parseArtifactId",
+    "pdfSha256",
+    "cacheKey",
+    "sourceSha256",
+    "harnessVersion",
+    "harnessSha256",
+    "schemaSha256",
+    "scope",
+    "modelRef",
+    "status",
+    "sections",
+    "classification",
+    "validation",
+    "usage",
+    "attempts",
+    "failureCodes",
+    "createdAt",
+    "context",
+    "contractRef",
+    "validationReport",
+    "attemptLedger",
+    "projection"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 3 },
+    "analysisRunId": { "$ref": "analysis-result-v2#/properties/analysisRunId" },
+    "paperId": { "$ref": "analysis-result-v2#/properties/paperId" },
+    "documentVersionId": {
+      "$ref": "analysis-result-v2#/properties/documentVersionId"
+    },
+    "parseArtifactId": {
+      "$ref": "analysis-result-v2#/properties/parseArtifactId"
+    },
+    "pdfSha256": { "$ref": "analysis-result-v2#/properties/pdfSha256" },
+    "cacheKey": { "$ref": "analysis-result-v2#/properties/cacheKey" },
+    "sourceSha256": { "$ref": "analysis-result-v2#/properties/sourceSha256" },
+    "harnessVersion": {
+      "$ref": "analysis-result-v2#/properties/harnessVersion"
+    },
+    "harnessSha256": { "$ref": "analysis-result-v2#/properties/harnessSha256" },
+    "schemaSha256": { "$ref": "analysis-result-v2#/properties/schemaSha256" },
+    "scope": { "$ref": "analysis-result-v2#/properties/scope" },
+    "modelRef": { "$ref": "analysis-result-v2#/properties/modelRef" },
+    "status": { "$ref": "analysis-result-v2#/properties/status" },
+    "sections": { "$ref": "analysis-result-v2#/properties/sections" },
+    "classification": {
+      "$ref": "analysis-result-v2#/properties/classification"
+    },
+    "validation": { "$ref": "analysis-result-v2#/properties/validation" },
+    "usage": { "$ref": "analysis-result-v2#/properties/usage" },
+    "attempts": { "$ref": "analysis-result-v2#/properties/attempts" },
+    "failureCodes": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "urn:pdf-of-view:analysis-attempt-ledger:3#/$defs/failureCode"
+      }
+    },
+    "createdAt": { "$ref": "analysis-result-v2#/properties/createdAt" },
+    "context": { "$ref": "analysis-result-v2#/properties/context" },
+    "contractRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidateVersion",
+        "rulesSha256",
+        "lifecycleProfileVersion"
+      ],
+      "properties": {
+        "candidateVersion": { "const": "pov-analysis-candidate-2" },
+        "rulesSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "lifecycleProfileVersion": {
+          "const": "synthetic-direct-submit-final-2"
+        }
+      }
+    },
+    "validationReport": {
+      "$ref": "analysis-result-v2#/properties/validationReport"
+    },
+    "attemptLedger": { "$ref": "urn:pdf-of-view:analysis-attempt-ledger:3" },
+    "projection": { "$ref": "analysis-result-v2#/properties/projection" }
+  }
+}

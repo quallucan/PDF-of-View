@@ -1,0 +1,57 @@
+{
+  "name": "@pdf-of-view/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "schema",
+    "src/parsing.d.ts",
+    "src/library.d.ts",
+    "dist/LICENSE",
+    "src/ipc.d.ts",
+    "src/model-security.mjs",
+    "src/model-security.d.mts",
+    "src/analysis-attempt-ledger.mjs",
+    "src/analysis-attempt-ledger.d.mts",
+    "src/analysis-contract.mjs",
+    "src/analysis-contract.d.mts"
+  ],
+  "exports": {
+    "./schema/envelope": "./schema/envelope.schema.json",
+    "./schema/paper": "./schema/paper.schema.json",
+    "./schema/document-version": "./schema/document-version.schema.json",
+    "./schema/parse-artifact": "./schema/parse-artifact.schema.json",
+    "./schema/evidence-block": "./schema/evidence-block.schema.json",
+    "./parsing-types": {
+      "types": "./src/parsing.d.ts"
+    },
+    "./schema/history-card": "./schema/history-card.schema.json",
+    "./schema/classification": "./schema/classification.schema.json",
+    "./library-types": {
+      "types": "./src/library.d.ts"
+    },
+    "./schema/commands": "./schema/commands.schema.json",
+    "./schema/events": "./schema/events.schema.json",
+    "./ipc-types": {
+      "types": "./src/ipc.d.ts"
+    },
+    "./model-security": {
+      "types": "./src/model-security.d.mts",
+      "import": "./src/model-security.mjs"
+    },
+    "./schema/analysis-result": "./schema/analysis-result.schema.json",
+    "./schema/analysis-attempt-ledger": "./schema/analysis-attempt-ledger-v1.schema.json",
+    "./schema/analysis-candidate-v2": "./schema/analysis-candidate-v2.schema.json",
+    "./schema/analysis-result-v2": "./schema/analysis-result-v2.schema.json",
+    "./schema/analysis-result-v3": "./schema/analysis-result-v3.schema.json",
+    "./analysis-contract": {
+      "types": "./src/analysis-contract.d.mts",
+      "import": "./src/analysis-contract.mjs"
+    },
+    "./analysis-attempt-ledger": {
+      "types": "./src/analysis-attempt-ledger.d.mts",
+      "import": "./src/analysis-attempt-ledger.mjs"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "b09-synthetic-annotations-v2",
+  "license": "MIT",
+  "provenance": "Self-authored synthetic text and manual structural expectations, not real scientific papers or B13 human scientific review.",
+  "cases": [
+    {
+      "id": "conference-review",
+      "title": "Synthetic Conference Review",
+      "paragraphs": [
+        [
+          "metadata",
+          "Metadata: Synthetic Conference Review, published 2025, Author A, First Signed Institute."
+        ],
+        [
+          "background",
+          "Background: This conference paper reviews synthetic benchmarking methods."
+        ],
+        [
+          "methods",
+          "Methods: This review compares previously reported synthetic benchmarks."
+        ],
+        [
+          "results",
+          "Results: The reported benchmark duration was 2.0 s under Condition R."
+        ],
+        [
+          "limitations",
+          "Limitations: These are synthetic examples and do not establish scientific validity."
+        ],
+        [
+          "D0",
+          "Data availability: Synthetic data are available at example.invalid/synthetic-data."
+        ],
+        ["D1", "D1: The benchmark duration was 2.0 s under Condition R."]
+      ],
+      "publisherFixture": {
+        "dimension": "publicationVenue",
+        "value": "journal",
+        "source": "synthetic-publisher-fixture"
+      },
+      "expected": {
+        "venueType": ["conference"],
+        "articleForm": ["review"],
+        "researchTypes": ["review"],
+        "disciplines": [],
+        "topics": [],
+        "dataStatementState": "reported",
+        "number": {
+          "rawText": "2.0",
+          "unit": "s",
+          "condition": "Condition R",
+          "conditionForms": ["Condition R", "under Condition R"]
+        }
+      }
+    },
+    {
+      "id": "letter-experiment",
+      "title": "Synthetic Experimental Letter",
+      "paragraphs": [
+        [
+          "metadata",
+          "Metadata: Synthetic Experimental Letter, published 2025, Author B, First Signed Institute."
+        ],
+        [
+          "background",
+          "Background: This Letter studies synthetic ion channels across Physics and Biology."
+        ],
+        [
+          "methods",
+          "Methods: This experimental study applies 5.2 mg at 20 C to synthetic samples."
+        ],
+        [
+          "results",
+          "Results: The reported mean response was 10.5 mV after 2 h."
+        ],
+        [
+          "limitations",
+          "Limitations: Only synthetic observations were examined, without biological validation."
+        ],
+        ["D0", "Data availability: Data availability was not reported."],
+        ["D1", "D1: The reported mean response was 10.5 mV after 2 h."]
+      ],
+      "publisherFixture": {
+        "dimension": "articleForm",
+        "value": "research_article",
+        "source": "synthetic-publisher-fixture"
+      },
+      "expected": {
+        "venueType": [],
+        "articleForm": ["letter"],
+        "researchTypes": ["experimental"],
+        "disciplines": ["physics", "biology"],
+        "topics": [],
+        "dataStatementState": "not_reported",
+        "number": {
+          "rawText": "10.5",
+          "unit": "mV",
+          "condition": "after 2 h"
+        }
+      }
+    }
+  ]
+}

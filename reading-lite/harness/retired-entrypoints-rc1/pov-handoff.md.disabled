@@ -1,0 +1,8 @@
+---
+description: "PDF-of-View：保存当前进度，不改变状态"
+---
+从仓库根读 AGENTS.md 的新版入口、reading-lite/harness/FLOW.md，运行 `python reading-lite/harness/flow.py status`。只使用新版状态；不进入旧 B09、旧轮次或旧 grant。
+只更新 reading-lite/harness/HANDOFF.md：当前单元/状态、实际工作树及指纹、已做/未做、最近记录、证据命令、明确授权和阻塞、下一条命令。不得改 events，不记 done，不触发外部操作。
+凡变更状态必须依 FLOW 先 check、写独立记录、record、回读 status。无明示不提交/推送、不外发、不调用真实模型、不自动切会话或跨步。
+
+样本接入：读 `sample-papers/README.md`；从仓库根运行 `python reading-lite/harness/corpus.py list`。交接仅写用到的 SHA、场景、未测项，不写论文原文。 投放文件不是发送给外部模型的授权。

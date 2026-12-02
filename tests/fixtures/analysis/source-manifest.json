@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "b09-synthetic-annotations-v2",
+  "license": "MIT",
+  "generator": "tools/generate-analysis-fixtures.mjs",
+  "selfAuthoredSynthetic": true,
+  "scientificHumanReview": false,
+  "annotationsSha256": "5d363c30e8cd548d556794b59cbc5395d7691f25f464bf4609f2058d843b4e03",
+  "files": {
+    "conference-review.pdf": {
+      "sha256": "8b3c49197a7de1240b2cbde26bf74ee524b34587bfb90f97d34df2bb5db736b9",
+      "bytes": 1947
+    },
+    "letter-experiment.pdf": {
+      "sha256": "8a0445f5dbf5a57970a0fa6c374acbc4f0187cd914eed3bf3ccc5d04025e4514",
+      "bytes": 1963
+    }
+  }
+}

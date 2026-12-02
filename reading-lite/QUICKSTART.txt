@@ -1,0 +1,12 @@
+PDF-of-View · Windows x64 离线样机
+
+1. 将整个 ZIP 解压到可写的本地目录，双击 ReadingLite/ReadingLite.exe。
+2. 点击「导入演示 PDF」。随包 Synthetic Conference Review 是自造数字 PDF，不是研究测量。
+3. 看清材料范围（默认全部可提取文本）后，点「生成阅读卡」。选 [e1]，点「定位选中引文」或双击引文，核对 PDF 第 1 页的原文和单位。
+4. 输入「文中报告的时长和条件是什么？」并点「发送本篇追问」。本版所有追问都是同一固定示例答复，不是通用问答。
+5. 关闭窗口，再双击同一 EXE；在历史中读回卡片、定位和对话，无需生成。
+
+应用只用私有标准输入输出，不开服务端口。测试库在 ReadingLite 文件夹旁的 reading-lite-test-library，不在 ZIP 内，不使用旧库。附件和问题保存在本地，不加密，请只用测试材料。不要同时从两个窗口写同一库。
+选择其它数字 PDF 可测试解析、去重和书目；不会对其它文章套用示例值。未提供实时模型、联网或 OCR。
+系统前置：Windows x64、系统 .NET Framework 4.x / WinForms。Node 与专用依赖随包，不安装 npm 或 Pi，不首次启动下载。
+Copyright (c) 2026 quallucan · 自有代码 MIT；依赖见 notices 和 runtime/LICENSE。此包仅为开发机演示，未签名，非发布版。

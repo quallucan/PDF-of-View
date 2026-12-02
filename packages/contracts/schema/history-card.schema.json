@@ -1,0 +1,368 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdf-of-view.invalid/schema/history-card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "paperId",
+    "doi",
+    "title",
+    "authors",
+    "publicationDate",
+    "firstAffiliation",
+    "tags",
+    "favorite",
+    "readingState",
+    "importedAt",
+    "lastOpenedAt",
+    "deletedAt",
+    "selectedDocumentVersionId",
+    "bibliographicRecordId",
+    "manualRevision",
+    "documentState",
+    "extractability",
+    "lastJobStatus",
+    "classification"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "paperId": {
+      "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+    },
+    "doi": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "title": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "state", "source"],
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": ["known", "unknown"]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "verified"],
+              "properties": {
+                "source": {
+                  "enum": ["pdf", "crossref", "manual", "other"]
+                },
+                "verified": {
+                  "type": "boolean"
+                },
+                "documentVersionId": {
+                  "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+                },
+                "evidenceBlockId": {
+                  "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/localId"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://[^\\s]+$"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "authors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["values", "state", "source"],
+      "properties": {
+        "values": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name"],
+            "properties": {
+              "id": {
+                "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/localId"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            }
+          }
+        },
+        "state": {
+          "enum": ["known", "unknown"]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "verified"],
+              "properties": {
+                "source": {
+                  "enum": ["pdf", "crossref", "manual", "other"]
+                },
+                "verified": {
+                  "type": "boolean"
+                },
+                "documentVersionId": {
+                  "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+                },
+                "evidenceBlockId": {
+                  "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/localId"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://[^\\s]+$"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "publicationDate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "precision", "kind", "state", "source"],
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}(-[0-9]{2})?(-[0-9]{2})?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "precision": {
+          "enum": ["year", "month", "day", null]
+        },
+        "kind": {
+          "enum": ["online", "issue", "preprint", "other", null]
+        },
+        "state": {
+          "enum": ["known", "unknown"]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "verified"],
+              "properties": {
+                "source": {
+                  "enum": ["pdf", "crossref", "manual", "other"]
+                },
+                "verified": {
+                  "type": "boolean"
+                },
+                "documentVersionId": {
+                  "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+                },
+                "evidenceBlockId": {
+                  "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/localId"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://[^\\s]+$"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "firstAffiliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "state", "source"],
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name"],
+              "properties": {
+                "id": {
+                  "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/localId"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "enum": ["known", "needs_confirmation"]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source", "verified"],
+              "properties": {
+                "source": {
+                  "enum": ["pdf", "crossref", "manual", "other"]
+                },
+                "verified": {
+                  "type": "boolean"
+                },
+                "documentVersionId": {
+                  "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+                },
+                "evidenceBlockId": {
+                  "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/localId"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://[^\\s]+$"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256
+      }
+    },
+    "favorite": {
+      "type": "boolean"
+    },
+    "readingState": {
+      "enum": ["unread", "reading", "read"]
+    },
+    "importedAt": {
+      "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/time"
+    },
+    "lastOpenedAt": {
+      "anyOf": [
+        {
+          "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "deletedAt": {
+      "anyOf": [
+        {
+          "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "selectedDocumentVersionId": {
+      "anyOf": [
+        {
+          "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "bibliographicRecordId": {
+      "anyOf": [
+        {
+          "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "manualRevision": {
+      "type": "boolean"
+    },
+    "documentState": {
+      "enum": ["metadata_only", "attached_unchecked"]
+    },
+    "extractability": {
+      "enum": [
+        "unknown",
+        "extractable",
+        "not_extractable",
+        "partial",
+        "failed",
+        null
+      ]
+    },
+    "lastJobStatus": {
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "failed",
+        "cancelled",
+        "interrupted",
+        "partial",
+        null
+      ]
+    },
+    "classification": {
+      "$ref": "https://pdf-of-view.invalid/schema/classification"
+    }
+  }
+}

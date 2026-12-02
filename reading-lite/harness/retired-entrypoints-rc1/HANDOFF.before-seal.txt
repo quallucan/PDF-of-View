@@ -1,0 +1,23 @@
+# PDF-of-View · 交接
+
+## 2026-12-02 · V1 working：RC1 已做本地验收，真实内容未获授权，未送审
+
+**当前：`GF=done`、`current=V1`、`V1=working`、`GR=locked`。** 最新事件是 [00080 V1 begin](records/V1-20261202-8aea5f74-begin.md)（SHA `8a41756b594a83ffc5d37ff9ea5f60f5d35a2e9f9796f09beb5935a89d53b4aa`）。V1 执行会话 `8aea5f74-3fbc-4e21-a7f3-4692b2ea7994`；本会话不能独审 V1。[00079 GF 用户批准](records/GF-20261202-8aea5f74-approve.md)仅针对 FE3 fix4，不授权外发、真实模型或发布。
+
+- **唯一 V1 候选：** `reading-lite/dist/v1-20261202-8aea5f74-rc1/ReadingLite-win-x64.zip`，SHA-256 **`964ba079896b9adbb10a342a7041d9b94cb3c2eed5c3b498c4f688447c3679fa`**。未改产品源码；与 GF ZIP 分开留存。见[运行前冻结单](evidence/v1-20261202-8aea5f74-rc1/candidate.md)和[可复跑的离线证据、退出码与限制](evidence/v1-20261202-8aea5f74-rc1/offline.md)（证据 SHA `78b0813562e8cc00fd26ae957cc5439118c9ca2208811718bfac4711c11d836d`）。
+- **已测：** ZIP 37,544,028 B / 解包 100,389,069 B，258/258 文件一致。Windows x64 开发机：同批 8 篇导入 7 成功，1 篇持续 `PDF_PAGE_LIMIT`；真实文件对话框、引文定位、独立新库恢复、空 PATH 双进程离线重开通过。演示答案为固定响应。四组离线测试 64/64、0 skip；未测干净 Windows 或其他系统。
+- **本机两项未证：** 取消后窗外单击一次成功；窗内两次均在 500 ms 之后才满足可用前置（`TIMING_NOT_ESTABLISHED`）。无中间取消的延迟双击单次未观察到工具栏重新可用（`DOUBLE_ACTIONS_TRANSITION`）。不是已证丢失/重复 ID，也不算通过。无新证据不重复；后续需同一包、有效输入时序和落库 ID，不能改阈值或沿用 GF 的结果。
+- **真实内容验收阻塞：** RC1 Host 为 `fixture-v1 / externalExchange=false`，没有绑定真实受信交换；真实首卡/追问、人工逐项核引文/单位/条件和原 Skill 纠错成本均未测。继续需**同时**具备用户明确限定的单篇 SHA/页段、供应商/模型、外发内容、绝对时窗、调用/费用上限和对照方式，以及确实可测试的受信接入。如需另改产品/包应先确认范围、重绑候选；不通过传凭据、直接调外部 API 或暗换包绕过。
+
+**停点：** 保留 `working`，不重复 `begin`，不 `submit`、不自审、不回退 FE1–FE3、不进入 GR。只有原 V1 实现角色、指纹和当次授权一致时才接续；本文件不是授权。
+
+## 历史交接 · FE3 fix4 送审时的快照（已被 00077–00080 取代）
+
+本文件不记账或授权。新版 `flow.py status` 已回读 `current=FE3`、`FE3=review`、`GF=locked`，P0–BE4/GB/FE1/FE2 为 done。实现会话 `01a22d9e-0cd4-7631-90d2-de32dbaadf85` 已按 `check → 新记录 → record → status` 登记 [FE3 fix4 submit](records/FE3-20261202-01a22d9e-fix4-submit.md)，记录 SHA-256 `2f9348b080d8b25deea3ca06c1f527c8314f70b03ed61e11c74ae2ae3de5ee82`。
+
+- **唯一候选：** `reading-lite/dist/fe3-20261202-01a22d9e-fix4/ReadingLite-win-x64.zip`，SHA-256 `9403f7609d64e4cce4dcee19094fe3d75b7880f26aaaa9f3d55b7ca1644a34d2`，37,544,031 B。258/258 包/目录文件一致；无样本、归档、便笺、恢复库或测试驱动。
+- **取消边界：** 仅在真实 `cancel.Click` 且 `turn != null` 时重置 `lastRetryIntent/lastRetryClick`，不在每次失败结束时清空。fix3 的有效窗内原例只留 2 个 cancelled ID；fix4 的 `in/out` 均一次 R2 即得 3 个不同 ID，前两轮 cancelled、第三轮 ok，无额外点击或等待要求。
+- **无取消双击：** 固定延迟时 r4 为 182 ms/4 Turn，fix4 为 324 ms/3 Turn；普通调度 fix4 为 420 ms/3 Turn。工具栏转换与第二次 PostMessage 成功均捕获，取消原始生成后的重试和当前范围/问题保留。
+- **恢复与回归：** ASCII 清单/SHA、便笺隔离、必需文件失败及未选乙不变。FE3 主矩阵（4 来源/快照甲 4 轮/8 对象，其中演示 2 轮）、FE2、FE1、NativeSmoke 均通过；离线 64/64、0 skip。临时目录全部回收。
+
+**停点：** 由未参与本版实现的独立会话运行 `/pov-review FE3`。当前会话不自审、不 accept、不进入 GF。未验证其他平台、干净 Windows、真实模型/费用、非演示生成或发行；未外发、读凭据、安装、提交或推送。

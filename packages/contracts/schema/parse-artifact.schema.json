@@ -1,0 +1,373 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdf-of-view.invalid/schema/parse-artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "documentVersionId",
+    "pdfSha256",
+    "parserVersion",
+    "configVersion",
+    "configSha256",
+    "status",
+    "pageCount",
+    "id",
+    "resultSha256",
+    "objectSha256",
+    "objectRef",
+    "byteLength",
+    "pages",
+    "blockCount",
+    "textCharacters",
+    "quality",
+    "errors",
+    "createdAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "documentVersionId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "pdfSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "parserVersion": {
+      "const": "pdfjs-6.5.438/pov-text-1"
+    },
+    "configVersion": {
+      "const": "digital-text-v1"
+    },
+    "configSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": {
+      "enum": ["completed", "partial", "no_text"]
+    },
+    "pageCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "resultSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "objectSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "objectRef": {
+      "type": "string",
+      "pattern": "^blobs/[a-f0-9]{2}/[a-f0-9]{64}$"
+    },
+    "byteLength": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 33554432
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pageIndex",
+          "geometry",
+          "layout",
+          "sourceItemCount",
+          "errorCode",
+          "blockCount",
+          "textCharacters"
+        ],
+        "properties": {
+          "pageIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "geometry": {
+            "anyOf": [
+              {
+                "$ref": "https://pdf-of-view.invalid/schema/evidence-block#/$defs/geometry"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "layout": {
+            "enum": ["single_column", "two_column", "ambiguous", "no_text"]
+          },
+          "sourceItemCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "errorCode": {
+            "enum": [
+              null,
+              "NO_EXTRACTABLE_TEXT",
+              "PAGE_TEXT_FAILED",
+              "PAGE_GEOMETRY_UNRELIABLE",
+              "UNSUPPORTED_TEXT_ENCODING"
+            ]
+          },
+          "blockCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50000
+          },
+          "textCharacters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8000000
+          }
+        }
+      }
+    },
+    "blockCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50000
+    },
+    "textCharacters": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8000000
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exactBlocks",
+        "approximateBlocks",
+        "pageOnlyBlocks",
+        "textPages",
+        "noTextPages",
+        "failedPages"
+      ],
+      "properties": {
+        "exactBlocks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "approximateBlocks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "pageOnlyBlocks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "textPages": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "noTextPages": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "failedPages": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pageIndex", "code"],
+        "properties": {
+          "pageIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "code": {
+            "enum": [
+              "NO_EXTRACTABLE_TEXT",
+              "PAGE_TEXT_FAILED",
+              "PAGE_GEOMETRY_UNRELIABLE",
+              "UNSUPPORTED_TEXT_ENCODING"
+            ]
+          }
+        }
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    }
+  },
+  "$defs": {
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "readingOrder",
+        "coordinateConvention",
+        "maxPages",
+        "maxBlocks",
+        "maxTextCharacters",
+        "maxBlockCharacters"
+      ],
+      "properties": {
+        "version": {
+          "const": "digital-text-v1"
+        },
+        "readingOrder": {
+          "const": "columns-v1"
+        },
+        "coordinateConvention": {
+          "const": "visible-rotated-top-left-normalized-v1"
+        },
+        "maxPages": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "maxBlocks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50000
+        },
+        "maxTextCharacters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8000000
+        },
+        "maxBlockCharacters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "documentVersionId",
+        "pdfSha256",
+        "parserVersion",
+        "configVersion",
+        "configSha256",
+        "status",
+        "pageCount",
+        "pages"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "documentVersionId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parserVersion": {
+          "const": "pdfjs-6.5.438/pov-text-1"
+        },
+        "configVersion": {
+          "const": "digital-text-v1"
+        },
+        "configSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "status": {
+          "enum": ["completed", "partial", "no_text"]
+        },
+        "pageCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pageIndex",
+              "geometry",
+              "layout",
+              "sourceItemCount",
+              "errorCode",
+              "blocks"
+            ],
+            "properties": {
+              "pageIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9999
+              },
+              "geometry": {
+                "anyOf": [
+                  {
+                    "$ref": "https://pdf-of-view.invalid/schema/evidence-block#/$defs/geometry"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "layout": {
+                "enum": ["single_column", "two_column", "ambiguous", "no_text"]
+              },
+              "sourceItemCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "errorCode": {
+                "enum": [
+                  null,
+                  "NO_EXTRACTABLE_TEXT",
+                  "PAGE_TEXT_FAILED",
+                  "PAGE_GEOMETRY_UNRELIABLE",
+                  "UNSUPPORTED_TEXT_ENCODING"
+                ]
+              },
+              "blocks": {
+                "type": "array",
+                "maxItems": 50000,
+                "items": {
+                  "$ref": "https://pdf-of-view.invalid/schema/evidence-block#/$defs/candidateBlock"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

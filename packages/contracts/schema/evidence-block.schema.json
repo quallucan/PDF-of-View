@@ -1,0 +1,333 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdf-of-view.invalid/schema/evidence-block",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "parseArtifactId",
+    "documentVersionId",
+    "pdfSha256",
+    "parserVersion",
+    "configVersion",
+    "configSha256",
+    "pageIndex",
+    "blockIndex",
+    "sourceItemIndex",
+    "text",
+    "coordinateQuality",
+    "rect",
+    "coordinateReason"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "parseArtifactId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "documentVersionId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "pdfSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "parserVersion": {
+      "const": "pdfjs-6.5.438/pov-text-1"
+    },
+    "configVersion": {
+      "const": "digital-text-v1"
+    },
+    "configSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "pageIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "blockIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 49999
+    },
+    "sourceItemIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 99999
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 65536,
+      "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]*$"
+    },
+    "coordinateQuality": {
+      "enum": ["exact", "approximate", "page_only"]
+    },
+    "rect": {
+      "anyOf": [
+        {
+          "$ref": "https://pdf-of-view.invalid/schema/evidence-block#/$defs/rect"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coordinateReason": {
+      "enum": [
+        null,
+        "FONT_METRICS_ESTIMATE",
+        "MISSING_GEOMETRY",
+        "INVALID_GEOMETRY",
+        "CLIPPED",
+        "COORDINATES_UNRELIABLE"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "coordinateQuality": {
+              "const": "page_only"
+            },
+            "rect": {
+              "type": "null"
+            },
+            "coordinateReason": {
+              "enum": [
+                "FONT_METRICS_ESTIMATE",
+                "MISSING_GEOMETRY",
+                "INVALID_GEOMETRY",
+                "CLIPPED",
+                "COORDINATES_UNRELIABLE"
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "coordinateQuality": {
+              "const": "approximate"
+            },
+            "rect": {
+              "$ref": "https://pdf-of-view.invalid/schema/evidence-block#/$defs/rect"
+            }
+          }
+        },
+        {
+          "properties": {
+            "coordinateQuality": {
+              "const": "exact"
+            },
+            "rect": {
+              "$ref": "https://pdf-of-view.invalid/schema/evidence-block#/$defs/rect"
+            },
+            "coordinateReason": {
+              "type": "null"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["left", "top", "right", "bottom"],
+      "properties": {
+        "left": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "top": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "right": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bottom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "viewBox",
+        "rotation",
+        "userUnit",
+        "width",
+        "height",
+        "origin",
+        "unit"
+      ],
+      "properties": {
+        "viewBox": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number",
+            "minimum": -10000000,
+            "maximum": 10000000
+          }
+        },
+        "rotation": {
+          "enum": [0, 90, 180, 270]
+        },
+        "userUnit": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 75000
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10000000
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10000000
+        },
+        "origin": {
+          "const": "top_left"
+        },
+        "unit": {
+          "const": "pt"
+        }
+      }
+    },
+    "candidateBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceItemIndex",
+        "order",
+        "text",
+        "coordinateQuality",
+        "rect",
+        "coordinateReason"
+      ],
+      "properties": {
+        "sourceItemIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99999
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 49999
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536,
+          "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]*$"
+        },
+        "coordinateQuality": {
+          "enum": ["exact", "approximate", "page_only"]
+        },
+        "rect": {
+          "anyOf": [
+            {
+              "$ref": "https://pdf-of-view.invalid/schema/evidence-block#/$defs/rect"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coordinateReason": {
+          "enum": [
+            null,
+            "FONT_METRICS_ESTIMATE",
+            "MISSING_GEOMETRY",
+            "INVALID_GEOMETRY",
+            "CLIPPED",
+            "COORDINATES_UNRELIABLE"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "coordinateQuality": {
+                  "const": "page_only"
+                },
+                "rect": {
+                  "type": "null"
+                },
+                "coordinateReason": {
+                  "enum": [
+                    "FONT_METRICS_ESTIMATE",
+                    "MISSING_GEOMETRY",
+                    "INVALID_GEOMETRY",
+                    "CLIPPED",
+                    "COORDINATES_UNRELIABLE"
+                  ]
+                }
+              }
+            },
+            {
+              "properties": {
+                "coordinateQuality": {
+                  "const": "approximate"
+                },
+                "rect": {
+                  "$ref": "https://pdf-of-view.invalid/schema/evidence-block#/$defs/rect"
+                }
+              }
+            },
+            {
+              "properties": {
+                "coordinateQuality": {
+                  "const": "exact"
+                },
+                "rect": {
+                  "$ref": "https://pdf-of-view.invalid/schema/evidence-block#/$defs/rect"
+                },
+                "coordinateReason": {
+                  "type": "null"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

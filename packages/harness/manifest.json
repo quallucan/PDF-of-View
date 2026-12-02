@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "pdf-of-view-analysis",
+  "harnessVersion": "b09-analysis-3",
+  "resources": {
+    "prompts/overview.md": "823ebaf6b5064629984abe5a9a3d5c20104c8bc8bf2d167eae6f805d829ff262",
+    "prompts/section-detail.md": "a6fa5368a15817f53c13ee406fbd467460aa5618f7c6aa0cd9e64793c174be54"
+  },
+  "analysisSchemaSha256": "5eeefa6c3f4e3fa652a6babff27000a9aa3deb8e31c3e10e4118dcdcb3b4bee6",
+  "classificationSchemaSha256": "d806b48854fa9567a8b067faba13bd403720f1d3e52a8a1e5db72eb23f94b3c8"
+}

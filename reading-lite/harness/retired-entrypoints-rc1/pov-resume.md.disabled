@@ -1,0 +1,8 @@
+---
+description: "PDF-of-View：基于持久状态恢复，不跨步"
+---
+从仓库根读 AGENTS.md 的新版入口、reading-lite/harness/FLOW.md，运行 `python reading-lite/harness/flow.py status`。只使用新版状态；不进入旧 B09、旧轮次或旧 grant。
+只读 HANDOFF.md、最近事件及记录；用 status 与工作树核实，指纹不符先说明。不自动启动或切角色。ready 指向 implement（门禁指向 gate）；working 提示原角色续本单元、不重复 begin，完成才 submit；review 转独审，fix 转 fix，awaiting_user 等批准，changes 依 gate 处理；全部 done 仅汇总。需要续 working 时由用户明确要求该会话继续，不用重新开轮。
+凡变更状态必须依 FLOW 先 check、写独立记录、record、回读 status。无明示不提交/推送、不外发、不调用真实模型、不自动切会话或跨步。
+
+样本接入：读 `sample-papers/README.md`；从仓库根运行 `python reading-lite/harness/corpus.py list`。对照交接的 SHA 与现存样本；增删或替换需注明，不借用旧结论。 投放文件不是发送给外部模型的授权。

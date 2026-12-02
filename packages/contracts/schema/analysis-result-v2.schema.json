@@ -1,0 +1,900 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdf-of-view.invalid/analysis-result-v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "analysisRunId",
+    "paperId",
+    "documentVersionId",
+    "parseArtifactId",
+    "pdfSha256",
+    "cacheKey",
+    "sourceSha256",
+    "harnessVersion",
+    "harnessSha256",
+    "schemaSha256",
+    "scope",
+    "modelRef",
+    "status",
+    "sections",
+    "classification",
+    "validation",
+    "usage",
+    "attempts",
+    "failureCodes",
+    "createdAt",
+    "context",
+    "contractRef",
+    "validationReport",
+    "attemptLedger",
+    "projection"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "analysisRunId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "maxLength": 128
+    },
+    "paperId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "maxLength": 128
+    },
+    "documentVersionId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "maxLength": 128
+    },
+    "parseArtifactId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+      "maxLength": 128
+    },
+    "pdfSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "cacheKey": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "harnessVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "harnessSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "schemaSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "scope": {
+      "enum": [
+        "overview",
+        "metadata",
+        "background",
+        "methods",
+        "results",
+        "limitations",
+        "D0",
+        "D1"
+      ]
+    },
+    "modelRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model",
+        "api",
+        "configSha256",
+        "responseModel",
+        "responseId"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "api": {
+          "enum": ["openai-completions", "anthropic-messages"]
+        },
+        "configSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "responseModel": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "responseId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": ["completed", "partial"]
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": {
+        "$ref": "#/$defs/finalSection"
+      }
+    },
+    "classification": {
+      "$ref": "#/$defs/classification"
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "evidence",
+        "numbers",
+        "semantic",
+        "modelConfidenceIsCorrectness"
+      ],
+      "properties": {
+        "schema": {
+          "const": "passed"
+        },
+        "evidence": {
+          "enum": ["passed", "missing"]
+        },
+        "numbers": {
+          "enum": ["passed", "unknown"]
+        },
+        "semantic": {
+          "const": "not_manually_verified"
+        },
+        "modelConfidenceIsCorrectness": {
+          "const": false
+        }
+      }
+    },
+    "usage": {
+      "$ref": "#/$defs/usage"
+    },
+    "attempts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/attempt"
+      }
+    },
+    "failureCodes": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 32,
+      "items": {
+        "$ref": "urn:pdf-of-view:analysis-attempt-ledger:1#/$defs/failureCode"
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selectedBlockCount", "indexTotal", "truncated"],
+      "properties": {
+        "selectedBlockCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "indexTotal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "contractRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidateVersion",
+        "rulesSha256",
+        "lifecycleProfileVersion"
+      ],
+      "properties": {
+        "candidateVersion": {
+          "const": "pov-analysis-candidate-2"
+        },
+        "rulesSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "lifecycleProfileVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "projection": {
+      "$ref": "https://pdf-of-view.invalid/analysis-candidate-v2#/$defs/projection"
+    },
+    "validationReport": {
+      "$ref": "https://pdf-of-view.invalid/analysis-candidate-v2#/$defs/validationReport"
+    },
+    "attemptLedger": {
+      "anyOf": [
+        { "$ref": "urn:pdf-of-view:analysis-attempt-ledger:1" },
+        { "$ref": "urn:pdf-of-view:analysis-attempt-ledger:2" }
+      ]
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blockId", "quote"],
+      "properties": {
+        "blockId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      }
+    },
+    "number": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rawText",
+        "normalizedValue",
+        "unit",
+        "condition",
+        "evidenceBlockId",
+        "normalizationReason"
+      ],
+      "properties": {
+        "rawText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "normalizedValue": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceBlockId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "normalizationReason": {
+          "enum": [
+            "parsed",
+            "unsupported_syntax",
+            "non_finite",
+            "precision_loss",
+            "not_established"
+          ]
+        }
+      }
+    },
+    "claimProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "originalSlot", "reason"],
+      "properties": {
+        "kind": {
+          "enum": ["model", "host_placeholder"]
+        },
+        "originalSlot": {
+          "type": "string",
+          "pattern": "^s[0-6]\\.c[0-7]$",
+          "maxLength": 5
+        },
+        "reason": {
+          "enum": [null, "rejected", "unvalidated"]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "model"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "enum": ["rejected", "unvalidated"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "nature",
+        "text",
+        "evidence",
+        "missingEvidenceReason",
+        "numbers",
+        "provenance"
+      ],
+      "properties": {
+        "state": {
+          "enum": ["reported", "unknown", "not_reported", "not_applicable"]
+        },
+        "nature": {
+          "enum": ["reported_fact", "author_interpretation", "model_inference"]
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numbers": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/number"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/claimProvenance"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provenance": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "host_placeholder"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "const": "unknown"
+              },
+              "nature": {
+                "const": "model_inference"
+              },
+              "text": {
+                "type": "null"
+              },
+              "evidence": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "numbers": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "missingEvidenceReason": {
+                "enum": ["host_rejected_item", "host_unvalidated_item"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blockId",
+        "documentVersionId",
+        "parseArtifactId",
+        "pdfSha256",
+        "pageIndex",
+        "coordinateQuality",
+        "quoteSha256"
+      ],
+      "properties": {
+        "blockId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "documentVersionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "parseArtifactId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pageIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coordinateQuality": {
+          "enum": ["exact", "approximate", "page_only"]
+        },
+        "quoteSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "finalSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "cardId", "revisionId", "claims", "citations"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "metadata",
+            "background",
+            "methods",
+            "results",
+            "limitations",
+            "D0",
+            "D1"
+          ]
+        },
+        "cardId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "revisionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "citations": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        }
+      }
+    },
+    "classificationCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rawValue",
+        "normalizedValue",
+        "source",
+        "sourceRef",
+        "evidenceBlockIds",
+        "missingEvidenceReason",
+        "provenance"
+      ],
+      "properties": {
+        "rawValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "normalizedValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "sourceRef": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "evidenceBlockIds": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "maxLength": 128
+          }
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["originalSlot"],
+              "properties": {
+                "originalSlot": {
+                  "type": "string",
+                  "maxLength": 3,
+                  "pattern": "^l([0-9]|[12][0-9]|3[01])$"
+                }
+              }
+            }
+          ]
+        },
+        "normalizationReason": {
+          "enum": [
+            "canonical",
+            "alias",
+            "free_text",
+            "unknown_mapping",
+            "legacy"
+          ]
+        }
+      }
+    },
+    "classificationField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "values",
+        "manual",
+        "conflict",
+        "candidates",
+        "truncated",
+        "candidateCount"
+      ],
+      "properties": {
+        "values": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 1000,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "uniqueItems": true
+        },
+        "manual": {
+          "type": "boolean"
+        },
+        "conflict": {
+          "type": "boolean"
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 1000,
+          "items": {
+            "$ref": "#/$defs/classificationCandidate"
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "candidateCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "venueType",
+        "articleForm",
+        "researchTypes",
+        "disciplines",
+        "topics",
+        "unmappedLegacySubjects",
+        "legacySubjectsTruncated"
+      ],
+      "properties": {
+        "venueType": {
+          "$ref": "#/$defs/classificationField"
+        },
+        "articleForm": {
+          "$ref": "#/$defs/classificationField"
+        },
+        "researchTypes": {
+          "$ref": "#/$defs/classificationField"
+        },
+        "disciplines": {
+          "$ref": "#/$defs/classificationField"
+        },
+        "topics": {
+          "$ref": "#/$defs/classificationField"
+        },
+        "unmappedLegacySubjects": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 1000,
+          "items": {
+            "$ref": "#/$defs/classificationCandidate"
+          }
+        },
+        "legacySubjectsTruncated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempts",
+        "requests",
+        "tokens",
+        "costUsd",
+        "usageKnown",
+        "toolCalls"
+      ],
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "requests": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2097152
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "costUsd": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "usageKnown": {
+          "type": "boolean"
+        },
+        "toolCalls": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "accepted",
+        "codes",
+        "requests",
+        "tokens",
+        "costUsd"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "codes": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 1,
+          "items": {
+            "$ref": "urn:pdf-of-view:analysis-attempt-ledger:1#/$defs/failureCode"
+          }
+        },
+        "requests": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "costUsd": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$comment": "F02 design draft only. Explicit additive JSON-body version; no SQL migration or production import. Legacy v1 schema remains byte unchanged. Runtime caps stay ADR012; evaluation caps remain separate. Copyright (c) 2026 quallucan"
+}

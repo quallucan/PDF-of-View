@@ -1,0 +1,40 @@
+{
+  "name": "pdf-of-view",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "services/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "^22.19.0 || ^24.0.0 || >=26.0.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:repro": "node tools/build.mjs --reproducible",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "format:check": "prettier --ignore-path .gitignore --check package.json package-lock.json tsconfig.base.json tsconfig.json vitest.config.ts .prettierrc.json services packages tools tests platform .github",
+    "format:write": "prettier --ignore-path .gitignore --write package.json package-lock.json tsconfig.base.json tsconfig.json vitest.config.ts .prettierrc.json services packages tools tests platform .github",
+    "check:secrets": "node tools/check-secrets.mjs",
+    "test": "node tools/harness/run-round.mjs B01",
+    "verify:round": "node tools/harness/run-round.mjs",
+    "verify:backend": "node tools/harness/run-round.mjs --group backend",
+    "verify:frontend": "node tools/harness/run-round.mjs --group frontend",
+    "verify:all": "node tools/harness/run-round.mjs --group all",
+    "verify:gate": "node tools/harness/gate.mjs"
+  },
+  "overrides": {
+    "minimatch": "11.0.1",
+    "undici": "8.12.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "prettier": "3.9.10",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "5.0.5"
+  }
+}

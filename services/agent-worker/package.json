@@ -1,0 +1,15 @@
+{
+  "name": "@pdf-of-view/agent-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.4.0",
+    "@earendil-works/pi-ai": "1.4.0",
+    "@pdf-of-view/contracts": "0.1.0"
+  }
+}

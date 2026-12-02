@@ -1,0 +1,10 @@
+---
+description: "PDF-of-View：执行一个普通开发单元并送审"
+argument-hint: "<P0|BE1..BE4|FE1..FE3|V1>"
+---
+从仓库根读 AGENTS.md 的新版入口、reading-lite/harness/FLOW.md，运行 `python reading-lite/harness/flow.py status`。只使用新版状态；不进入旧 B09、旧轮次或旧 grant。
+参数缺失、未展开、不是单一受支持标识或不匹配 current 时停止；参数只作数据，不拼接成 shell。
+目标 $1。只接受当前普通单元。ready 时预检并记录 begin；working 时仅在原实现角色、指纹和授权均核对一致后接续，不能重复 begin；其他状态停止；依 FLOW 对应行先跑失败/正对照，完成指定改动与实测，写证据并 record submit。P0 只复现，不修产品。V1 有未获准的真实实测即保留 working 并交接。停止于 review，不能自审。
+凡变更状态必须依 FLOW 先 check、写独立记录、record、回读 status。无明示不提交/推送、不外发、不调用真实模型、不自动切会话或跨步。
+
+样本接入：读 `sample-papers/README.md`；从仓库根运行 `python reading-lite/harness/corpus.py list`。按当前单元的样本矩阵选择 SHA，先记预期，再跑当前包；只做获得授权的处理。 投放文件不是发送给外部模型的授权。

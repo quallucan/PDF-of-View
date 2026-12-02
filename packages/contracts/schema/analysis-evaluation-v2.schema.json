@@ -1,0 +1,895 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:pdf-of-view:analysis-evaluation-report:2",
+  "$comment": "F02 report-only shape closure. Runtime storage validator retains existing 1024 file/depth/node limits; shape acceptance grants no admission or permission. Source SHA256 fb2a99fdda33c4d39298fc454f89ae6f18b5089fd5a1e3260e98ee830981399b",
+  "$ref": "#/$defs/evaluationReport",
+  "$defs": {
+    "evaluationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "generator",
+        "mock",
+        "evidenceMode",
+        "status",
+        "contractVersion",
+        "policyVersion",
+        "sourceFingerprint",
+        "buildReceiptSha256",
+        "sdkVersion",
+        "runtime",
+        "authorizationRef",
+        "authorizationSha256",
+        "dataset",
+        "startedAt",
+        "operationsEndedAt",
+        "endedAt",
+        "cases",
+        "notStartedCases",
+        "totals",
+        "knownSubtotal",
+        "reservations",
+        "permissionsClosedAfterOperation",
+        "totalsKnown",
+        "files"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 2
+        },
+        "kind": {
+          "const": "pov-analysis-evaluation-2"
+        },
+        "generator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mock": {
+          "type": "boolean"
+        },
+        "evidenceMode": {
+          "enum": ["contract_fixture", "provider_live"]
+        },
+        "status": {
+          "enum": ["passed", "failed"]
+        },
+        "contractVersion": {
+          "const": "pov-analysis-candidate-2"
+        },
+        "policyVersion": {
+          "const": "pov-analysis-attempt-policy-1"
+        },
+        "sourceFingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "buildReceiptSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sdkVersion": {
+          "const": "1.4.0"
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nodeVersion", "sha256"],
+          "properties": {
+            "nodeVersion": {
+              "const": "v24.22.2"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "authorizationRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "authorizationSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "dataset": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "sha256",
+            "caseCount",
+            "license",
+            "scientificHumanReview"
+          ],
+          "properties": {
+            "id": {
+              "const": "b09-synthetic-annotations-v2"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "caseCount": {
+              "const": 2
+            },
+            "license": {
+              "const": "MIT"
+            },
+            "scientificHumanReview": {
+              "const": false
+            }
+          }
+        },
+        "startedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "operationsEndedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "endedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        },
+        "notStartedCases": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "reason"],
+            "properties": {
+              "id": {
+                "enum": ["conference-review", "letter-experiment"]
+              },
+              "reason": {
+                "enum": [
+                  "prior_failure",
+                  "budget_exhausted",
+                  "preparation_failed",
+                  "cancelled",
+                  "deadline_exceeded"
+                ]
+              }
+            }
+          }
+        },
+        "totals": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/usage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "knownSubtotal": {
+          "$ref": "#/$defs/usage"
+        },
+        "reservations": {
+          "$ref": "#/$defs/usage"
+        },
+        "permissionsClosedAfterOperation": {
+          "type": "boolean"
+        },
+        "totalsKnown": {
+          "type": "boolean"
+        },
+        "files": {
+          "type": "object",
+          "maxProperties": 4096,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "totalsKnown": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "totals": {
+                "type": "null"
+              },
+              "status": {
+                "const": "failed"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "totals": {
+                "$ref": "#/$defs/usage"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "totalsKnown": {
+                "const": true
+              },
+              "permissionsClosedAfterOperation": {
+                "const": true
+              },
+              "notStartedCases": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "cases": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "enum": ["completed", "partial"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "api",
+        "startedAt",
+        "operationsEndedAt",
+        "analysisRunId",
+        "documentVersionId",
+        "pdfSha256",
+        "parseArtifactId",
+        "status",
+        "resultRef",
+        "comparisonRef",
+        "receiptsRef",
+        "eventsRef",
+        "readbackRef",
+        "ledgerRef",
+        "ledgerSha256",
+        "attemptRefs",
+        "usage",
+        "knownSubtotal",
+        "reservations",
+        "steps",
+        "comparisonPassed",
+        "independentReadback",
+        "credentialMode",
+        "keyPreserved"
+      ],
+      "properties": {
+        "id": {
+          "enum": ["conference-review", "letter-experiment"]
+        },
+        "api": {
+          "enum": ["openai-completions", "anthropic-messages"]
+        },
+        "startedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "operationsEndedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "analysisRunId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "documentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parseArtifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "status": {
+          "enum": ["completed", "partial", "failed"]
+        },
+        "resultRef": {
+          "$ref": "#/$defs/nullableRef"
+        },
+        "comparisonRef": {
+          "$ref": "#/$defs/nullableRef"
+        },
+        "receiptsRef": {
+          "$ref": "#/$defs/nullableRef"
+        },
+        "eventsRef": {
+          "$ref": "#/$defs/nullableRef"
+        },
+        "readbackRef": {
+          "$ref": "#/$defs/nullableRef"
+        },
+        "ledgerRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "ledgerSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "attemptRefs": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/attemptRef"
+          }
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/usage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "knownSubtotal": {
+          "$ref": "#/$defs/usage"
+        },
+        "reservations": {
+          "$ref": "#/$defs/usage"
+        },
+        "steps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["result", "comparison", "readback"],
+          "properties": {
+            "result": {
+              "$ref": "#/$defs/publicationStep"
+            },
+            "comparison": {
+              "$ref": "#/$defs/checkStep"
+            },
+            "readback": {
+              "$ref": "#/$defs/checkStep"
+            }
+          }
+        },
+        "comparisonPassed": {
+          "type": ["boolean", "null"]
+        },
+        "independentReadback": {
+          "type": ["boolean", "null"]
+        },
+        "credentialMode": {
+          "enum": ["system", "memory"]
+        },
+        "keyPreserved": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "steps": {
+                "type": "object",
+                "properties": {
+                  "result": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "available"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "resultRef": {
+                "type": "string"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "resultRef": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "steps": {
+                "type": "object",
+                "properties": {
+                  "comparison": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "not_reached"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "comparisonRef": {
+                "type": "null"
+              },
+              "comparisonPassed": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "comparisonRef": {
+                "type": "string"
+              },
+              "comparisonPassed": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "steps": {
+                "type": "object",
+                "properties": {
+                  "comparison": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "passed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "comparisonPassed": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "steps": {
+                "type": "object",
+                "properties": {
+                  "comparison": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "failed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "comparisonPassed": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "steps": {
+                "type": "object",
+                "properties": {
+                  "readback": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "not_reached"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "readbackRef": {
+                "type": "null"
+              },
+              "independentReadback": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "readbackRef": {
+                "type": "string"
+              },
+              "independentReadback": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "steps": {
+                "type": "object",
+                "properties": {
+                  "readback": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "passed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "independentReadback": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "steps": {
+                "type": "object",
+                "properties": {
+                  "readback": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "failed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "independentReadback": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": ["completed", "partial"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "usage": {
+                "$ref": "#/$defs/usage"
+              },
+              "comparisonPassed": {
+                "const": true
+              },
+              "independentReadback": {
+                "const": true
+              },
+              "steps": {
+                "type": "object",
+                "properties": {
+                  "result": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "available"
+                      }
+                    }
+                  },
+                  "comparison": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "passed"
+                      }
+                    }
+                  },
+                  "readback": {
+                    "type": "object",
+                    "properties": {
+                      "state": {
+                        "const": "passed"
+                      }
+                    }
+                  }
+                }
+              },
+              "attemptRefs": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "receiptDigest": {
+                      "type": "string"
+                    },
+                    "eventsDigest": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requests", "toolCalls", "tokens", "costUsd"],
+      "properties": {
+        "requests": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "toolCalls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2097152
+        },
+        "costUsd": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "nullableRef": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attemptRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attemptId",
+        "attemptIndex",
+        "receiptDigest",
+        "eventsDigest"
+      ],
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "attemptIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "receiptDigest": {
+          "$ref": "#/$defs/nullableDigest"
+        },
+        "eventsDigest": {
+          "$ref": "#/$defs/nullableDigest"
+        }
+      }
+    },
+    "publicationStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "reason"],
+      "properties": {
+        "state": {
+          "enum": ["available", "failed", "not_reached"]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/failureReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "$ref": "#/$defs/failureReason"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "checkStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "reason"],
+      "properties": {
+        "state": {
+          "enum": ["passed", "failed", "not_reached"]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/failureReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason": {
+                "$ref": "#/$defs/failureReason"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nullableDigest": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "failureReason": {
+      "enum": [
+        "model_failed",
+        "host_rejected",
+        "publication_blocked",
+        "comparison_mismatch",
+        "readback_failed",
+        "prior_stage_failed",
+        "cancelled",
+        "deadline_exceeded",
+        "preparation_failed"
+      ]
+    }
+  }
+}

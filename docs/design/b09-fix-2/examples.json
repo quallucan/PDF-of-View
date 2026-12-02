@@ -1,0 +1,2253 @@
+{
+  "schemaVersion": 1,
+  "status": "self_authored_design_examples_not_product_regression",
+  "notProviderEvidence": true,
+  "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+  "cases": [
+    {
+      "id": "candidate-v2-raw-only",
+      "target": "candidate",
+      "layer": "schema",
+      "valid": true,
+      "reason": "",
+      "value": {
+        "schemaVersion": 2,
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sections": [
+          {
+            "kind": "D1",
+            "claims": [
+              {
+                "state": "reported",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "classification": [
+          {
+            "dimension": "venueType",
+            "rawValue": "conference paper",
+            "evidenceBlockIds": [
+              "synthetic-block"
+            ],
+            "missingEvidenceReason": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-v2-domain-valid",
+      "target": "candidateDomain",
+      "layer": "schema",
+      "valid": true,
+      "reason": "",
+      "value": {
+        "schemaVersion": 2,
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sections": [
+          {
+            "kind": "D1",
+            "claims": [
+              {
+                "state": "reported",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "classification": [
+          {
+            "dimension": "venueType",
+            "rawValue": "conference paper",
+            "evidenceBlockIds": [
+              "synthetic-block"
+            ],
+            "missingEvidenceReason": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-forbids-model-normalized-label",
+      "target": "candidate",
+      "layer": "schema",
+      "valid": false,
+      "reason": "",
+      "value": {
+        "schemaVersion": 2,
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sections": [
+          {
+            "kind": "D1",
+            "claims": [
+              {
+                "state": "reported",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "classification": [
+          {
+            "dimension": "venueType",
+            "rawValue": "conference paper",
+            "evidenceBlockIds": [
+              "synthetic-block"
+            ],
+            "missingEvidenceReason": null,
+            "normalizedValue": "conference"
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-bounded-local-domain-state",
+      "target": "candidate",
+      "layer": "schema",
+      "valid": true,
+      "reason": "",
+      "value": {
+        "schemaVersion": 2,
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sections": [
+          {
+            "kind": "D1",
+            "claims": [
+              {
+                "state": "invented",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "classification": [
+          {
+            "dimension": "venueType",
+            "rawValue": "conference paper",
+            "evidenceBlockIds": [
+              "synthetic-block"
+            ],
+            "missingEvidenceReason": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate-local-state-invalid",
+      "target": "candidateDomain",
+      "layer": "schema",
+      "valid": false,
+      "reason": "",
+      "value": {
+        "schemaVersion": 2,
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sections": [
+          {
+            "kind": "D1",
+            "claims": [
+              {
+                "state": "invented",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "classification": [
+          {
+            "dimension": "venueType",
+            "rawValue": "conference paper",
+            "evidenceBlockIds": [
+              "synthetic-block"
+            ],
+            "missingEvidenceReason": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-is-legal-partial",
+      "target": "candidateDomain",
+      "layer": "schema",
+      "valid": true,
+      "reason": "",
+      "value": {
+        "schemaVersion": 2,
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sections": [
+          {
+            "kind": "D1",
+            "claims": [
+              {
+                "state": "unknown",
+                "nature": "reported_fact",
+                "text": null,
+                "evidence": [],
+                "missingEvidenceReason": "not established",
+                "numbers": []
+              }
+            ]
+          }
+        ],
+        "classification": [
+          {
+            "dimension": "venueType",
+            "rawValue": "conference paper",
+            "evidenceBlockIds": [
+              "synthetic-block"
+            ],
+            "missingEvidenceReason": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown-text-domain-rejected",
+      "target": "candidateDomain",
+      "layer": "schema",
+      "valid": false,
+      "reason": "",
+      "value": {
+        "schemaVersion": 2,
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sections": [
+          {
+            "kind": "D1",
+            "claims": [
+              {
+                "state": "unknown",
+                "nature": "reported_fact",
+                "text": "invented",
+                "evidence": [],
+                "missingEvidenceReason": "not established",
+                "numbers": []
+              }
+            ]
+          }
+        ],
+        "classification": [
+          {
+            "dimension": "venueType",
+            "rawValue": "conference paper",
+            "evidenceBlockIds": [
+              "synthetic-block"
+            ],
+            "missingEvidenceReason": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "validation-local-number-label-retained",
+      "target": "validationReport",
+      "layer": "schema",
+      "valid": true,
+      "reason": "",
+      "value": {
+        "schemaVersion": 1,
+        "kind": "pov-analysis-validation-1",
+        "contractVersion": "pov-analysis-candidate-2",
+        "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+        "candidateDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "documentBinding": {
+          "paperId": "synthetic-paper",
+          "documentVersionId": "synthetic-doc",
+          "parseArtifactId": "synthetic-parse",
+          "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "scope": "D1",
+        "outcome": "partial",
+        "issues": [
+          {
+            "ruleId": "N04",
+            "stage": "number",
+            "path": {
+              "area": "claim",
+              "sectionIndex": 0,
+              "claimIndex": 0,
+              "numberIndex": 0,
+              "labelIndex": null,
+              "field": "condition"
+            },
+            "severity": "rejection",
+            "repairability": "domain"
+          }
+        ],
+        "acceptedItems": [
+          "l0"
+        ],
+        "rejectedItems": [
+          "s0.c0"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "id": "validation-no-raw-error-path",
+      "target": "validationReport",
+      "layer": "schema",
+      "valid": false,
+      "reason": "",
+      "value": {
+        "schemaVersion": 1,
+        "kind": "pov-analysis-validation-1",
+        "contractVersion": "pov-analysis-candidate-2",
+        "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+        "candidateDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "documentBinding": {
+          "paperId": "synthetic-paper",
+          "documentVersionId": "synthetic-doc",
+          "parseArtifactId": "synthetic-parse",
+          "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "scope": "D1",
+        "outcome": "partial",
+        "issues": [
+          {
+            "ruleId": "N04",
+            "stage": "number",
+            "path": {
+              "area": "claim",
+              "sectionIndex": 0,
+              "claimIndex": 0,
+              "numberIndex": 0,
+              "labelIndex": null,
+              "field": "rawError"
+            },
+            "severity": "rejection",
+            "repairability": "domain"
+          }
+        ],
+        "acceptedItems": [
+          "l0"
+        ],
+        "rejectedItems": [
+          "s0.c0"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "id": "ledger-two-known-attempts",
+      "target": "attemptLedger",
+      "layer": "schema",
+      "valid": true,
+      "reason": "",
+      "value": {
+        "schemaVersion": 1,
+        "kind": "pov-analysis-attempt-ledger-1",
+        "parentRunId": "synthetic-run",
+        "policyVersion": "pov-analysis-attempt-policy-1",
+        "identity": {
+          "documentBinding": {
+            "paperId": "synthetic-paper",
+            "documentVersionId": "synthetic-doc",
+            "parseArtifactId": "synthetic-parse",
+            "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "candidateSchemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "datasetSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "budgetSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "deadlineAtMs": 10000,
+        "attempts": [
+          {
+            "attemptId": "synthetic-run:1",
+            "attemptIndex": 1,
+            "grantId": "synthetic-grant:1",
+            "execution": "completed",
+            "candidate": "rejected",
+            "settlement": "known",
+            "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "knownUsage": {
+              "requests": 2,
+              "toolCalls": 1,
+              "tokens": 100,
+              "costUsd": 0.001
+            },
+            "reservation": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitness": {
+              "status": "started",
+              "observedRequests": 2
+            },
+            "firstFailure": "ANALYSIS_CONDITION_MISMATCH",
+            "cleanup": {
+              "status": "exited",
+              "workerExited": true
+            },
+            "startedAtMs": 1000,
+            "endedAtMs": 2000
+          },
+          {
+            "attemptId": "synthetic-run:2",
+            "attemptIndex": 2,
+            "grantId": "synthetic-grant:2",
+            "execution": "completed",
+            "candidate": "accepted",
+            "settlement": "known",
+            "receiptDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "knownUsage": {
+              "requests": 2,
+              "toolCalls": 1,
+              "tokens": 100,
+              "costUsd": 0.001
+            },
+            "reservation": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitness": {
+              "status": "started",
+              "observedRequests": 2
+            },
+            "firstFailure": null,
+            "cleanup": {
+              "status": "exited",
+              "workerExited": true
+            },
+            "startedAtMs": 2100,
+            "endedAtMs": 3000
+          }
+        ],
+        "totals": {
+          "known": true,
+          "complete": {
+            "requests": 4,
+            "toolCalls": 2,
+            "tokens": 200,
+            "costUsd": 0.002
+          },
+          "knownSubtotal": {
+            "requests": 4,
+            "toolCalls": 2,
+            "tokens": 200,
+            "costUsd": 0.002
+          },
+          "reservations": {
+            "requests": 0,
+            "toolCalls": 0,
+            "tokens": 0,
+            "costUsd": 0
+          },
+          "dispatchWitnesses": 4
+        }
+      }
+    },
+    {
+      "id": "ledger-known-needs-receipt",
+      "target": "attemptLedger",
+      "layer": "schema",
+      "valid": false,
+      "reason": "",
+      "value": {
+        "schemaVersion": 1,
+        "kind": "pov-analysis-attempt-ledger-1",
+        "parentRunId": "synthetic-run",
+        "policyVersion": "pov-analysis-attempt-policy-1",
+        "identity": {
+          "documentBinding": {
+            "paperId": "synthetic-paper",
+            "documentVersionId": "synthetic-doc",
+            "parseArtifactId": "synthetic-parse",
+            "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "candidateSchemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "datasetSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "budgetSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "deadlineAtMs": 10000,
+        "attempts": [
+          {
+            "attemptId": "synthetic-run:1",
+            "attemptIndex": 1,
+            "grantId": "synthetic-grant:1",
+            "execution": "completed",
+            "candidate": "rejected",
+            "settlement": "known",
+            "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "knownUsage": {
+              "requests": 2,
+              "toolCalls": 1,
+              "tokens": 100,
+              "costUsd": 0.001
+            },
+            "reservation": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitness": {
+              "status": "started",
+              "observedRequests": 2
+            },
+            "firstFailure": "ANALYSIS_CONDITION_MISMATCH",
+            "cleanup": {
+              "status": "exited",
+              "workerExited": true
+            },
+            "startedAtMs": 1000,
+            "endedAtMs": 2000
+          },
+          {
+            "attemptId": "synthetic-run:2",
+            "attemptIndex": 2,
+            "grantId": "synthetic-grant:2",
+            "execution": "completed",
+            "candidate": "accepted",
+            "settlement": "known",
+            "receiptDigest": null,
+            "knownUsage": {
+              "requests": 2,
+              "toolCalls": 1,
+              "tokens": 100,
+              "costUsd": 0.001
+            },
+            "reservation": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitness": {
+              "status": "started",
+              "observedRequests": 2
+            },
+            "firstFailure": null,
+            "cleanup": {
+              "status": "exited",
+              "workerExited": true
+            },
+            "startedAtMs": 2100,
+            "endedAtMs": 3000
+          }
+        ],
+        "totals": {
+          "known": true,
+          "complete": {
+            "requests": 4,
+            "toolCalls": 2,
+            "tokens": 200,
+            "costUsd": 0.002
+          },
+          "knownSubtotal": {
+            "requests": 4,
+            "toolCalls": 2,
+            "tokens": 200,
+            "costUsd": 0.002
+          },
+          "reservations": {
+            "requests": 0,
+            "toolCalls": 0,
+            "tokens": 0,
+            "costUsd": 0
+          },
+          "dispatchWitnesses": 4
+        }
+      }
+    },
+    {
+      "id": "ledger-ack-received-not-settled",
+      "target": "attemptLedger",
+      "layer": "schema",
+      "valid": true,
+      "reason": "",
+      "value": {
+        "schemaVersion": 1,
+        "kind": "pov-analysis-attempt-ledger-1",
+        "parentRunId": "synthetic-run",
+        "policyVersion": "pov-analysis-attempt-policy-1",
+        "identity": {
+          "documentBinding": {
+            "paperId": "synthetic-paper",
+            "documentVersionId": "synthetic-doc",
+            "parseArtifactId": "synthetic-parse",
+            "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "candidateSchemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "datasetSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "budgetSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "deadlineAtMs": 10000,
+        "attempts": [
+          {
+            "attemptId": "synthetic-run:1",
+            "attemptIndex": 1,
+            "grantId": "synthetic-grant:1",
+            "execution": "completed",
+            "candidate": "rejected",
+            "settlement": "known",
+            "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "knownUsage": {
+              "requests": 2,
+              "toolCalls": 1,
+              "tokens": 100,
+              "costUsd": 0.001
+            },
+            "reservation": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitness": {
+              "status": "started",
+              "observedRequests": 2
+            },
+            "firstFailure": "ANALYSIS_CONDITION_MISMATCH",
+            "cleanup": {
+              "status": "exited",
+              "workerExited": true
+            },
+            "startedAtMs": 1000,
+            "endedAtMs": 2000
+          },
+          {
+            "attemptId": "synthetic-run:2",
+            "attemptIndex": 2,
+            "grantId": "synthetic-grant:2",
+            "execution": "failed",
+            "candidate": "received",
+            "settlement": "unknown",
+            "receiptDigest": null,
+            "knownUsage": null,
+            "reservation": {
+              "requests": 2,
+              "toolCalls": 15,
+              "tokens": 1000,
+              "costUsd": 0.1
+            },
+            "dispatchWitness": {
+              "status": "started",
+              "observedRequests": 2
+            },
+            "firstFailure": "MODEL_REQUEST_LIMIT",
+            "cleanup": {
+              "status": "exited",
+              "workerExited": true
+            },
+            "startedAtMs": 2100,
+            "endedAtMs": 3000
+          }
+        ],
+        "totals": {
+          "known": false,
+          "complete": null,
+          "knownSubtotal": {
+            "requests": 2,
+            "toolCalls": 1,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          "reservations": {
+            "requests": 2,
+            "toolCalls": 15,
+            "tokens": 1000,
+            "costUsd": 0.1
+          },
+          "dispatchWitnesses": 4
+        }
+      }
+    },
+    {
+      "id": "report-structural-fixture-not-live-acceptance",
+      "target": "evaluationReport",
+      "layer": "schema",
+      "valid": true,
+      "reason": "",
+      "value": {
+        "schemaVersion": 2,
+        "kind": "pov-analysis-evaluation-2",
+        "generator": "F02-self-authored-design-fixture",
+        "mock": true,
+        "evidenceMode": "contract_fixture",
+        "status": "passed",
+        "contractVersion": "pov-analysis-candidate-2",
+        "policyVersion": "pov-analysis-attempt-policy-1",
+        "sourceFingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+        "buildReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sdkVersion": "1.4.0",
+        "runtime": {
+          "nodeVersion": "v24.22.2",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "authorizationRef": "synthetic-authorization.json",
+        "authorizationSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "dataset": {
+          "id": "b09-synthetic-annotations-v2",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "caseCount": 2,
+          "license": "MIT",
+          "scientificHumanReview": false
+        },
+        "startedAt": "2026-11-15T00:00:00.000Z",
+        "operationsEndedAt": "2026-11-15T00:00:03.000Z",
+        "endedAt": "2026-11-15T00:00:04.000Z",
+        "cases": [],
+        "totals": {
+          "requests": 4,
+          "tokens": 200,
+          "costUsd": 0.002
+        },
+        "permissionsClosedAfterOperation": true,
+        "totalsKnown": true,
+        "files": {}
+      }
+    },
+    {
+      "id": "report-empty-cases-never-admitted",
+      "target": "evaluationReport",
+      "layer": "invariant",
+      "valid": false,
+      "reason": "formal success requires exact two cases, actual artifacts and live scope",
+      "value": {
+        "schemaVersion": 2,
+        "kind": "pov-analysis-evaluation-2",
+        "generator": "F02-self-authored-design-fixture",
+        "mock": true,
+        "evidenceMode": "contract_fixture",
+        "status": "passed",
+        "contractVersion": "pov-analysis-candidate-2",
+        "policyVersion": "pov-analysis-attempt-policy-1",
+        "sourceFingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+        "buildReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sdkVersion": "1.4.0",
+        "runtime": {
+          "nodeVersion": "v24.22.2",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "authorizationRef": "synthetic-authorization.json",
+        "authorizationSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "dataset": {
+          "id": "b09-synthetic-annotations-v2",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "caseCount": 2,
+          "license": "MIT",
+          "scientificHumanReview": false
+        },
+        "startedAt": "2026-11-15T00:00:00.000Z",
+        "operationsEndedAt": "2026-11-15T00:00:03.000Z",
+        "endedAt": "2026-11-15T00:00:04.000Z",
+        "cases": [],
+        "totals": {
+          "requests": 4,
+          "tokens": 200,
+          "costUsd": 0.002
+        },
+        "permissionsClosedAfterOperation": true,
+        "totalsKnown": true,
+        "files": {}
+      }
+    },
+    {
+      "id": "report-item-overlap-rejected",
+      "target": "validationReport",
+      "layer": "invariant",
+      "valid": false,
+      "reason": "accepted/rejected partition must be disjoint and cover all declared slots",
+      "value": {
+        "schemaVersion": 1,
+        "kind": "pov-analysis-validation-1",
+        "contractVersion": "pov-analysis-candidate-2",
+        "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+        "candidateDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "documentBinding": {
+          "paperId": "synthetic-paper",
+          "documentVersionId": "synthetic-doc",
+          "parseArtifactId": "synthetic-parse",
+          "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "scope": "D1",
+        "outcome": "partial",
+        "issues": [
+          {
+            "ruleId": "N04",
+            "stage": "number",
+            "path": {
+              "area": "claim",
+              "sectionIndex": 0,
+              "claimIndex": 0,
+              "numberIndex": 0,
+              "labelIndex": null,
+              "field": "condition"
+            },
+            "severity": "rejection",
+            "repairability": "domain"
+          }
+        ],
+        "acceptedItems": [
+          "l0",
+          "s0.c0"
+        ],
+        "rejectedItems": [
+          "s0.c0"
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "id": "candidate-wrong-document-fatal",
+      "target": "candidate",
+      "layer": "invariant",
+      "valid": false,
+      "reason": "must match trusted source; no candidate accepted",
+      "value": {
+        "schemaVersion": 2,
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "sections": [
+          {
+            "kind": "D1",
+            "claims": [
+              {
+                "state": "reported",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "classification": [
+          {
+            "dimension": "venueType",
+            "rawValue": "conference paper",
+            "evidenceBlockIds": [
+              "synthetic-block"
+            ],
+            "missingEvidenceReason": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "ledger-duplicate-attempt-id",
+      "target": "attemptLedger",
+      "layer": "invariant",
+      "valid": false,
+      "reason": "id/index/result/receipt/events must biject",
+      "value": {
+        "schemaVersion": 1,
+        "kind": "pov-analysis-attempt-ledger-1",
+        "parentRunId": "synthetic-run",
+        "policyVersion": "pov-analysis-attempt-policy-1",
+        "identity": {
+          "documentBinding": {
+            "paperId": "synthetic-paper",
+            "documentVersionId": "synthetic-doc",
+            "parseArtifactId": "synthetic-parse",
+            "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "candidateSchemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "datasetSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "budgetSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "deadlineAtMs": 10000,
+        "attempts": [
+          {
+            "attemptId": "synthetic-run:1",
+            "attemptIndex": 1,
+            "grantId": "synthetic-grant:1",
+            "execution": "completed",
+            "candidate": "rejected",
+            "settlement": "known",
+            "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "knownUsage": {
+              "requests": 2,
+              "toolCalls": 1,
+              "tokens": 100,
+              "costUsd": 0.001
+            },
+            "reservation": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitness": {
+              "status": "started",
+              "observedRequests": 2
+            },
+            "firstFailure": "ANALYSIS_CONDITION_MISMATCH",
+            "cleanup": {
+              "status": "exited",
+              "workerExited": true
+            },
+            "startedAtMs": 1000,
+            "endedAtMs": 2000
+          },
+          {
+            "attemptId": "synthetic-run:1",
+            "attemptIndex": 2,
+            "grantId": "synthetic-grant:2",
+            "execution": "completed",
+            "candidate": "accepted",
+            "settlement": "known",
+            "receiptDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+            "knownUsage": {
+              "requests": 2,
+              "toolCalls": 1,
+              "tokens": 100,
+              "costUsd": 0.001
+            },
+            "reservation": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitness": {
+              "status": "started",
+              "observedRequests": 2
+            },
+            "firstFailure": null,
+            "cleanup": {
+              "status": "exited",
+              "workerExited": true
+            },
+            "startedAtMs": 2100,
+            "endedAtMs": 3000
+          }
+        ],
+        "totals": {
+          "known": true,
+          "complete": {
+            "requests": 4,
+            "toolCalls": 2,
+            "tokens": 200,
+            "costUsd": 0.002
+          },
+          "knownSubtotal": {
+            "requests": 4,
+            "toolCalls": 2,
+            "tokens": 200,
+            "costUsd": 0.002
+          },
+          "reservations": {
+            "requests": 0,
+            "toolCalls": 0,
+            "tokens": 0,
+            "costUsd": 0
+          },
+          "dispatchWitnesses": 4
+        }
+      }
+    },
+    {
+      "id": "not-reported-needs-source-absence",
+      "target": "candidateDomain",
+      "layer": "invariant",
+      "valid": false,
+      "reason": "no explicit absence quote, lexical check cannot be implemented by JSON Schema",
+      "value": {
+        "schemaVersion": 2,
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sections": [
+          {
+            "kind": "D1",
+            "claims": [
+              {
+                "state": "not_reported",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "classification": [
+          {
+            "dimension": "venueType",
+            "rawValue": "conference paper",
+            "evidenceBlockIds": [
+              "synthetic-block"
+            ],
+            "missingEvidenceReason": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "result-v2-additive-json-shape",
+      "target": "analysisResultV2",
+      "layer": "schema",
+      "valid": true,
+      "reason": "shape only, not a lifecycle/SQLite/scientific fixture",
+      "value": {
+        "schemaVersion": 2,
+        "analysisRunId": "synthetic-run",
+        "paperId": "synthetic-paper",
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "cacheKey": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "harnessVersion": "b09-analysis-4-draft",
+        "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "schemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scope": "D1",
+        "modelRef": {
+          "provider": "synthetic-provider",
+          "model": "synthetic-model",
+          "api": "openai-completions",
+          "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "responseModel": null,
+          "responseId": null
+        },
+        "status": "completed",
+        "context": {
+          "selectedBlockCount": 1,
+          "indexTotal": 1,
+          "truncated": false
+        },
+        "sections": [
+          {
+            "kind": "D1",
+            "cardId": "synthetic-card",
+            "revisionId": "synthetic-revision",
+            "claims": [
+              {
+                "state": "reported",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block",
+                    "normalizedValue": 2,
+                    "normalizationReason": "parsed"
+                  }
+                ]
+              }
+            ],
+            "citations": [
+              {
+                "blockId": "synthetic-block",
+                "documentVersionId": "synthetic-doc",
+                "parseArtifactId": "synthetic-parse",
+                "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "pageIndex": 0,
+                "coordinateQuality": "page_only",
+                "quoteSha256": "2f79b492e6a3a27bdf10254fb33abc60f3ee9689a7b7b091109761fc8793fd34"
+              }
+            ]
+          }
+        ],
+        "classification": {
+          "unmappedLegacySubjects": [],
+          "legacySubjectsTruncated": false,
+          "venueType": {
+            "values": [
+              "conference"
+            ],
+            "manual": false,
+            "conflict": false,
+            "candidates": [
+              {
+                "rawValue": "conference paper",
+                "normalizedValue": "conference",
+                "source": "model",
+                "sourceRef": "synthetic-run",
+                "evidenceBlockIds": [
+                  "synthetic-block"
+                ],
+                "missingEvidenceReason": null,
+                "normalizationReason": "alias"
+              }
+            ],
+            "truncated": false,
+            "candidateCount": 1
+          },
+          "articleForm": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "researchTypes": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "disciplines": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "topics": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          }
+        },
+        "validation": {
+          "schema": "passed",
+          "evidence": "passed",
+          "numbers": "passed",
+          "semantic": "not_manually_verified",
+          "modelConfidenceIsCorrectness": false
+        },
+        "usage": {
+          "attempts": 2,
+          "requests": 4,
+          "toolCalls": 2,
+          "tokens": 200,
+          "costUsd": 0.002,
+          "usageKnown": true
+        },
+        "attempts": [
+          {
+            "index": 1,
+            "accepted": false,
+            "codes": [
+              "ANALYSIS_CONDITION_MISMATCH"
+            ],
+            "requests": 2,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "codes": [],
+            "requests": 2,
+            "tokens": 100,
+            "costUsd": 0.001
+          }
+        ],
+        "failureCodes": [
+          "ANALYSIS_CONDITION_MISMATCH"
+        ],
+        "createdAt": "2026-11-15T00:00:04.000Z",
+        "contractRef": {
+          "candidateVersion": "pov-analysis-candidate-2",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "lifecycleProfileVersion": "F02-unproven-fixture-profile"
+        },
+        "validationReport": {
+          "schemaVersion": 1,
+          "kind": "pov-analysis-validation-1",
+          "contractVersion": "pov-analysis-candidate-2",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "candidateDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "documentBinding": {
+            "paperId": "synthetic-paper",
+            "documentVersionId": "synthetic-doc",
+            "parseArtifactId": "synthetic-parse",
+            "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "scope": "D1",
+          "outcome": "accepted",
+          "issues": [],
+          "acceptedItems": [
+            "s0.c0",
+            "l0"
+          ],
+          "rejectedItems": [],
+          "truncated": false
+        },
+        "attemptLedger": {
+          "schemaVersion": 1,
+          "kind": "pov-analysis-attempt-ledger-1",
+          "parentRunId": "synthetic-run",
+          "policyVersion": "pov-analysis-attempt-policy-1",
+          "identity": {
+            "documentBinding": {
+              "paperId": "synthetic-paper",
+              "documentVersionId": "synthetic-doc",
+              "parseArtifactId": "synthetic-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+            },
+            "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "candidateSchemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+            "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "datasetSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "budgetSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "deadlineAtMs": 10000,
+          "attempts": [
+            {
+              "attemptId": "synthetic-run:1",
+              "attemptIndex": 1,
+              "grantId": "synthetic-grant:1",
+              "execution": "completed",
+              "candidate": "rejected",
+              "settlement": "known",
+              "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+              "knownUsage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservation": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "dispatchWitness": {
+                "status": "started",
+                "observedRequests": 2
+              },
+              "firstFailure": "ANALYSIS_CONDITION_MISMATCH",
+              "cleanup": {
+                "status": "exited",
+                "workerExited": true
+              },
+              "startedAtMs": 1000,
+              "endedAtMs": 2000
+            },
+            {
+              "attemptId": "synthetic-run:2",
+              "attemptIndex": 2,
+              "grantId": "synthetic-grant:2",
+              "execution": "completed",
+              "candidate": "accepted",
+              "settlement": "known",
+              "receiptDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+              "knownUsage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservation": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "dispatchWitness": {
+                "status": "started",
+                "observedRequests": 2
+              },
+              "firstFailure": null,
+              "cleanup": {
+                "status": "exited",
+                "workerExited": true
+              },
+              "startedAtMs": 2100,
+              "endedAtMs": 3000
+            }
+          ],
+          "totals": {
+            "known": true,
+            "complete": {
+              "requests": 4,
+              "toolCalls": 2,
+              "tokens": 200,
+              "costUsd": 0.002
+            },
+            "knownSubtotal": {
+              "requests": 4,
+              "toolCalls": 2,
+              "tokens": 200,
+              "costUsd": 0.002
+            },
+            "reservations": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitnesses": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "result-v2-needs-ledger",
+      "target": "analysisResultV2",
+      "layer": "schema",
+      "valid": false,
+      "reason": "v2 may not hide attempts/unknown accounting",
+      "value": {
+        "schemaVersion": 2,
+        "analysisRunId": "synthetic-run",
+        "paperId": "synthetic-paper",
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "cacheKey": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "harnessVersion": "b09-analysis-4-draft",
+        "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "schemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scope": "D1",
+        "modelRef": {
+          "provider": "synthetic-provider",
+          "model": "synthetic-model",
+          "api": "openai-completions",
+          "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "responseModel": null,
+          "responseId": null
+        },
+        "status": "completed",
+        "context": {
+          "selectedBlockCount": 1,
+          "indexTotal": 1,
+          "truncated": false
+        },
+        "sections": [
+          {
+            "kind": "D1",
+            "cardId": "synthetic-card",
+            "revisionId": "synthetic-revision",
+            "claims": [
+              {
+                "state": "reported",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block",
+                    "normalizedValue": 2,
+                    "normalizationReason": "parsed"
+                  }
+                ]
+              }
+            ],
+            "citations": [
+              {
+                "blockId": "synthetic-block",
+                "documentVersionId": "synthetic-doc",
+                "parseArtifactId": "synthetic-parse",
+                "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "pageIndex": 0,
+                "coordinateQuality": "page_only",
+                "quoteSha256": "2f79b492e6a3a27bdf10254fb33abc60f3ee9689a7b7b091109761fc8793fd34"
+              }
+            ]
+          }
+        ],
+        "classification": {
+          "unmappedLegacySubjects": [],
+          "legacySubjectsTruncated": false,
+          "venueType": {
+            "values": [
+              "conference"
+            ],
+            "manual": false,
+            "conflict": false,
+            "candidates": [
+              {
+                "rawValue": "conference paper",
+                "normalizedValue": "conference",
+                "source": "model",
+                "sourceRef": "synthetic-run",
+                "evidenceBlockIds": [
+                  "synthetic-block"
+                ],
+                "missingEvidenceReason": null,
+                "normalizationReason": "alias"
+              }
+            ],
+            "truncated": false,
+            "candidateCount": 1
+          },
+          "articleForm": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "researchTypes": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "disciplines": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "topics": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          }
+        },
+        "validation": {
+          "schema": "passed",
+          "evidence": "passed",
+          "numbers": "passed",
+          "semantic": "not_manually_verified",
+          "modelConfidenceIsCorrectness": false
+        },
+        "usage": {
+          "attempts": 2,
+          "requests": 4,
+          "toolCalls": 2,
+          "tokens": 200,
+          "costUsd": 0.002,
+          "usageKnown": true
+        },
+        "attempts": [
+          {
+            "index": 1,
+            "accepted": false,
+            "codes": [
+              "ANALYSIS_CONDITION_MISMATCH"
+            ],
+            "requests": 2,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "codes": [],
+            "requests": 2,
+            "tokens": 100,
+            "costUsd": 0.001
+          }
+        ],
+        "failureCodes": [
+          "ANALYSIS_CONDITION_MISMATCH"
+        ],
+        "createdAt": "2026-11-15T00:00:04.000Z",
+        "contractRef": {
+          "candidateVersion": "pov-analysis-candidate-2",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "lifecycleProfileVersion": "F02-unproven-fixture-profile"
+        },
+        "validationReport": {
+          "schemaVersion": 1,
+          "kind": "pov-analysis-validation-1",
+          "contractVersion": "pov-analysis-candidate-2",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "candidateDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "documentBinding": {
+            "paperId": "synthetic-paper",
+            "documentVersionId": "synthetic-doc",
+            "parseArtifactId": "synthetic-parse",
+            "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "scope": "D1",
+          "outcome": "accepted",
+          "issues": [],
+          "acceptedItems": [
+            "s0.c0",
+            "l0"
+          ],
+          "rejectedItems": [],
+          "truncated": false
+        }
+      }
+    },
+    {
+      "id": "result-v2-shape-supports-already-approved-d3",
+      "target": "analysisResultV2",
+      "layer": "schema",
+      "valid": true,
+      "reason": "D3 shape bounds only; ledger sum/config/case evaluation mismatch must still reject admission",
+      "value": {
+        "schemaVersion": 2,
+        "analysisRunId": "synthetic-run",
+        "paperId": "synthetic-paper",
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "cacheKey": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "harnessVersion": "b09-analysis-4-draft",
+        "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "schemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scope": "D1",
+        "modelRef": {
+          "provider": "synthetic-provider",
+          "model": "synthetic-model",
+          "api": "openai-completions",
+          "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "responseModel": null,
+          "responseId": null
+        },
+        "status": "completed",
+        "context": {
+          "selectedBlockCount": 1,
+          "indexTotal": 1,
+          "truncated": false
+        },
+        "sections": [
+          {
+            "kind": "D1",
+            "cardId": "synthetic-card",
+            "revisionId": "synthetic-revision",
+            "claims": [
+              {
+                "state": "reported",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block",
+                    "normalizedValue": 2,
+                    "normalizationReason": "parsed"
+                  }
+                ]
+              }
+            ],
+            "citations": [
+              {
+                "blockId": "synthetic-block",
+                "documentVersionId": "synthetic-doc",
+                "parseArtifactId": "synthetic-parse",
+                "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "pageIndex": 0,
+                "coordinateQuality": "page_only",
+                "quoteSha256": "2f79b492e6a3a27bdf10254fb33abc60f3ee9689a7b7b091109761fc8793fd34"
+              }
+            ]
+          }
+        ],
+        "classification": {
+          "unmappedLegacySubjects": [],
+          "legacySubjectsTruncated": false,
+          "venueType": {
+            "values": [
+              "conference"
+            ],
+            "manual": false,
+            "conflict": false,
+            "candidates": [
+              {
+                "rawValue": "conference paper",
+                "normalizedValue": "conference",
+                "source": "model",
+                "sourceRef": "synthetic-run",
+                "evidenceBlockIds": [
+                  "synthetic-block"
+                ],
+                "missingEvidenceReason": null,
+                "normalizationReason": "alias"
+              }
+            ],
+            "truncated": false,
+            "candidateCount": 1
+          },
+          "articleForm": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "researchTypes": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "disciplines": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "topics": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          }
+        },
+        "validation": {
+          "schema": "passed",
+          "evidence": "passed",
+          "numbers": "passed",
+          "semantic": "not_manually_verified",
+          "modelConfidenceIsCorrectness": false
+        },
+        "usage": {
+          "attempts": 2,
+          "requests": 16,
+          "toolCalls": 2,
+          "tokens": 262144,
+          "costUsd": 0.002,
+          "usageKnown": true
+        },
+        "attempts": [
+          {
+            "index": 1,
+            "accepted": false,
+            "codes": [
+              "ANALYSIS_CONDITION_MISMATCH"
+            ],
+            "requests": 12,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "codes": [],
+            "requests": 2,
+            "tokens": 100,
+            "costUsd": 0.001
+          }
+        ],
+        "failureCodes": [
+          "ANALYSIS_CONDITION_MISMATCH"
+        ],
+        "createdAt": "2026-11-15T00:00:04.000Z",
+        "contractRef": {
+          "candidateVersion": "pov-analysis-candidate-2",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "lifecycleProfileVersion": "F02-unproven-fixture-profile"
+        },
+        "validationReport": {
+          "schemaVersion": 1,
+          "kind": "pov-analysis-validation-1",
+          "contractVersion": "pov-analysis-candidate-2",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "candidateDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "documentBinding": {
+            "paperId": "synthetic-paper",
+            "documentVersionId": "synthetic-doc",
+            "parseArtifactId": "synthetic-parse",
+            "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "scope": "D1",
+          "outcome": "accepted",
+          "issues": [],
+          "acceptedItems": [
+            "s0.c0",
+            "l0"
+          ],
+          "rejectedItems": [],
+          "truncated": false
+        },
+        "attemptLedger": {
+          "schemaVersion": 1,
+          "kind": "pov-analysis-attempt-ledger-1",
+          "parentRunId": "synthetic-run",
+          "policyVersion": "pov-analysis-attempt-policy-1",
+          "identity": {
+            "documentBinding": {
+              "paperId": "synthetic-paper",
+              "documentVersionId": "synthetic-doc",
+              "parseArtifactId": "synthetic-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+            },
+            "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "candidateSchemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+            "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "datasetSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "budgetSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "deadlineAtMs": 10000,
+          "attempts": [
+            {
+              "attemptId": "synthetic-run:1",
+              "attemptIndex": 1,
+              "grantId": "synthetic-grant:1",
+              "execution": "completed",
+              "candidate": "rejected",
+              "settlement": "known",
+              "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+              "knownUsage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservation": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "dispatchWitness": {
+                "status": "started",
+                "observedRequests": 2
+              },
+              "firstFailure": "ANALYSIS_CONDITION_MISMATCH",
+              "cleanup": {
+                "status": "exited",
+                "workerExited": true
+              },
+              "startedAtMs": 1000,
+              "endedAtMs": 2000
+            },
+            {
+              "attemptId": "synthetic-run:2",
+              "attemptIndex": 2,
+              "grantId": "synthetic-grant:2",
+              "execution": "completed",
+              "candidate": "accepted",
+              "settlement": "known",
+              "receiptDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+              "knownUsage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservation": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "dispatchWitness": {
+                "status": "started",
+                "observedRequests": 2
+              },
+              "firstFailure": null,
+              "cleanup": {
+                "status": "exited",
+                "workerExited": true
+              },
+              "startedAtMs": 2100,
+              "endedAtMs": 3000
+            }
+          ],
+          "totals": {
+            "known": true,
+            "complete": {
+              "requests": 4,
+              "toolCalls": 2,
+              "tokens": 200,
+              "costUsd": 0.002
+            },
+            "knownSubtotal": {
+              "requests": 4,
+              "toolCalls": 2,
+              "tokens": 200,
+              "costUsd": 0.002
+            },
+            "reservations": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitnesses": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "result-v2-d3-inconsistent-ledger-not-admitted",
+      "target": "analysisResultV2",
+      "layer": "invariant",
+      "valid": false,
+      "reason": "legacy aggregate and Ledger must agree; product D3 does not raise evaluation cap4/8",
+      "value": {
+        "schemaVersion": 2,
+        "analysisRunId": "synthetic-run",
+        "paperId": "synthetic-paper",
+        "documentVersionId": "synthetic-doc",
+        "parseArtifactId": "synthetic-parse",
+        "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "cacheKey": "1111111111111111111111111111111111111111111111111111111111111111",
+        "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "harnessVersion": "b09-analysis-4-draft",
+        "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "schemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "scope": "D1",
+        "modelRef": {
+          "provider": "synthetic-provider",
+          "model": "synthetic-model",
+          "api": "openai-completions",
+          "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "responseModel": null,
+          "responseId": null
+        },
+        "status": "completed",
+        "context": {
+          "selectedBlockCount": 1,
+          "indexTotal": 1,
+          "truncated": false
+        },
+        "sections": [
+          {
+            "kind": "D1",
+            "cardId": "synthetic-card",
+            "revisionId": "synthetic-revision",
+            "claims": [
+              {
+                "state": "reported",
+                "nature": "reported_fact",
+                "text": "The paper reports 2.0 s under Condition R.",
+                "evidence": [
+                  {
+                    "blockId": "synthetic-block",
+                    "quote": "The result was 2.0 s under Condition R."
+                  }
+                ],
+                "missingEvidenceReason": null,
+                "numbers": [
+                  {
+                    "rawText": "2.0",
+                    "unit": "s",
+                    "condition": "Condition R",
+                    "evidenceBlockId": "synthetic-block",
+                    "normalizedValue": 2,
+                    "normalizationReason": "parsed"
+                  }
+                ]
+              }
+            ],
+            "citations": [
+              {
+                "blockId": "synthetic-block",
+                "documentVersionId": "synthetic-doc",
+                "parseArtifactId": "synthetic-parse",
+                "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+                "pageIndex": 0,
+                "coordinateQuality": "page_only",
+                "quoteSha256": "2f79b492e6a3a27bdf10254fb33abc60f3ee9689a7b7b091109761fc8793fd34"
+              }
+            ]
+          }
+        ],
+        "classification": {
+          "unmappedLegacySubjects": [],
+          "legacySubjectsTruncated": false,
+          "venueType": {
+            "values": [
+              "conference"
+            ],
+            "manual": false,
+            "conflict": false,
+            "candidates": [
+              {
+                "rawValue": "conference paper",
+                "normalizedValue": "conference",
+                "source": "model",
+                "sourceRef": "synthetic-run",
+                "evidenceBlockIds": [
+                  "synthetic-block"
+                ],
+                "missingEvidenceReason": null,
+                "normalizationReason": "alias"
+              }
+            ],
+            "truncated": false,
+            "candidateCount": 1
+          },
+          "articleForm": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "researchTypes": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "disciplines": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          },
+          "topics": {
+            "values": [],
+            "manual": false,
+            "conflict": false,
+            "candidates": [],
+            "truncated": false,
+            "candidateCount": 0
+          }
+        },
+        "validation": {
+          "schema": "passed",
+          "evidence": "passed",
+          "numbers": "passed",
+          "semantic": "not_manually_verified",
+          "modelConfidenceIsCorrectness": false
+        },
+        "usage": {
+          "attempts": 2,
+          "requests": 16,
+          "toolCalls": 2,
+          "tokens": 262144,
+          "costUsd": 0.002,
+          "usageKnown": true
+        },
+        "attempts": [
+          {
+            "index": 1,
+            "accepted": false,
+            "codes": [
+              "ANALYSIS_CONDITION_MISMATCH"
+            ],
+            "requests": 12,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          {
+            "index": 2,
+            "accepted": true,
+            "codes": [],
+            "requests": 2,
+            "tokens": 100,
+            "costUsd": 0.001
+          }
+        ],
+        "failureCodes": [
+          "ANALYSIS_CONDITION_MISMATCH"
+        ],
+        "createdAt": "2026-11-15T00:00:04.000Z",
+        "contractRef": {
+          "candidateVersion": "pov-analysis-candidate-2",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "lifecycleProfileVersion": "F02-unproven-fixture-profile"
+        },
+        "validationReport": {
+          "schemaVersion": 1,
+          "kind": "pov-analysis-validation-1",
+          "contractVersion": "pov-analysis-candidate-2",
+          "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+          "candidateDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "documentBinding": {
+            "paperId": "synthetic-paper",
+            "documentVersionId": "synthetic-doc",
+            "parseArtifactId": "synthetic-parse",
+            "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "scope": "D1",
+          "outcome": "accepted",
+          "issues": [],
+          "acceptedItems": [
+            "s0.c0",
+            "l0"
+          ],
+          "rejectedItems": [],
+          "truncated": false
+        },
+        "attemptLedger": {
+          "schemaVersion": 1,
+          "kind": "pov-analysis-attempt-ledger-1",
+          "parentRunId": "synthetic-run",
+          "policyVersion": "pov-analysis-attempt-policy-1",
+          "identity": {
+            "documentBinding": {
+              "paperId": "synthetic-paper",
+              "documentVersionId": "synthetic-doc",
+              "parseArtifactId": "synthetic-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+            },
+            "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "harnessSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "candidateSchemaSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "rulesSha256": "5cf25a1ec18f6041efbb1cec49fe0754d0700dfc0d2f285a8cff8807eb80c08b",
+            "configSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "datasetSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "budgetSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "deadlineAtMs": 10000,
+          "attempts": [
+            {
+              "attemptId": "synthetic-run:1",
+              "attemptIndex": 1,
+              "grantId": "synthetic-grant:1",
+              "execution": "completed",
+              "candidate": "rejected",
+              "settlement": "known",
+              "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+              "knownUsage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservation": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "dispatchWitness": {
+                "status": "started",
+                "observedRequests": 2
+              },
+              "firstFailure": "ANALYSIS_CONDITION_MISMATCH",
+              "cleanup": {
+                "status": "exited",
+                "workerExited": true
+              },
+              "startedAtMs": 1000,
+              "endedAtMs": 2000
+            },
+            {
+              "attemptId": "synthetic-run:2",
+              "attemptIndex": 2,
+              "grantId": "synthetic-grant:2",
+              "execution": "completed",
+              "candidate": "accepted",
+              "settlement": "known",
+              "receiptDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+              "knownUsage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservation": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "dispatchWitness": {
+                "status": "started",
+                "observedRequests": 2
+              },
+              "firstFailure": null,
+              "cleanup": {
+                "status": "exited",
+                "workerExited": true
+              },
+              "startedAtMs": 2100,
+              "endedAtMs": 3000
+            }
+          ],
+          "totals": {
+            "known": true,
+            "complete": {
+              "requests": 4,
+              "toolCalls": 2,
+              "tokens": 200,
+              "costUsd": 0.002
+            },
+            "knownSubtotal": {
+              "requests": 4,
+              "toolCalls": 2,
+              "tokens": 200,
+              "costUsd": 0.002
+            },
+            "reservations": {
+              "requests": 0,
+              "toolCalls": 0,
+              "tokens": 0,
+              "costUsd": 0
+            },
+            "dispatchWitnesses": 4
+          }
+        }
+      }
+    }
+  ]
+}

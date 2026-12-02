@@ -1,0 +1,363 @@
+{
+  "project": "PDF of View",
+  "importedAt": "2026-11-01",
+  "designApproval": "User approved technical design on 2026-11-01 20:38 GMT+8",
+  "meaning": "Document provenance only; no implementation round or gate passed",
+  "documents": [
+    {
+      "sourceArtifact": "科研论文分析软件-技术设计文档-v0.1.md",
+      "repositoryPath": "docs/design/technical-design-v0.1.md",
+      "sourceSha256": "fae4b4a1de619185df8bba98bede8c154fd8fb607c801fdf4f1ae20a0df633cf",
+      "importedSha256": "fae4b4a1de619185df8bba98bede8c154fd8fb607c801fdf4f1ae20a0df633cf",
+      "transform": "none; byte-exact approved design"
+    },
+    {
+      "sourceArtifact": "科研论文分析软件-首版Harness实现计划-v0.1.md",
+      "repositoryPath": "docs/plans/v0.1-harness-plan.md",
+      "sourceSha256": "6138195a3ab51e8d7349f903440203b488262f3704d284dc3757db22378ec8b1",
+      "importedSha256": "aa96c1395205d1ab5d6570b4563d29c984d0d2e6a09a3aceace163396da50f60",
+      "transform": "Only repository-relative links/location wording adapted",
+      "currentSha256": "62f3e199d2f6d7effcf90b05433171f9c3d70997ff5272ba1eec0a61982a4f88",
+      "observedRevisions": [
+        {
+          "observedAt": "2026-11-02",
+          "fromImportedSha256": "aa96c1395205d1ab5d6570b4563d29c984d0d2e6a09a3aceace163396da50f60",
+          "observedSha256": "fbe868c3acbeb6453c3bc463de204d808fee46afc6dcc1df02740aff08e17531",
+          "origin": "Existing independent edit; not changed by this prompt revision task",
+          "difference": "Header removed the phrase stating no dependency on Proma-specific tools; all remaining plan content matches the imported version",
+          "handling": "Preserved current file; updated provenance only, no approval inferred"
+        }
+      ],
+      "localRevisions": [
+        {
+          "date": "2026-11-02",
+          "at": "17:12 GMT+8",
+          "fromSha256": "fbe868c3acbeb6453c3bc463de204d808fee46afc6dcc1df02740aff08e17531",
+          "toSha256": "0a78c40a8433f2ba5016d84d40902ecc7ac897bf5b25b27dcdcf00186ea707bf",
+          "reason": "User approved ADR002: defer macOS/Debian native functional verification, retain code/review and Windows evidence, plan GitHub Actions Release builds."
+        },
+        {
+          "date": "2026-11-03",
+          "at": "01:49 GMT+8",
+          "fromSha256": "0a78c40a8433f2ba5016d84d40902ecc7ac897bf5b25b27dcdcf00186ea707bf",
+          "toSha256": "62f3e199d2f6d7effcf90b05433171f9c3d70997ff5272ba1eec0a61982a4f88",
+          "reason": "User-approved ADR003 separates development-machine runtime/credentials from clean Windows release verification; fixes matching premature gates."
+        }
+      ]
+    },
+    {
+      "sourceArtifact": "Orca-首版Harness开工与逐轮提示词.md",
+      "repositoryPath": "docs/harness/orca-prompts.md",
+      "sourceSha256": "fd99a4285cc983b3d120a310980c247f38dace52e465c811338275e53e555406",
+      "importedSha256": "e012736c876558f2b61fc7b2226098a9fcce58bf1ec3edec5d7b51b7735fc5a4",
+      "transform": "Only repository-relative links/location wording adapted",
+      "currentSha256": "b3261562dd75ff7eeffe27cf6eb69e93c5a3dab4e882f86d98a36390ecdd38a4",
+      "localRevisions": [
+        {
+          "date": "2026-11-02",
+          "fromSha256": "e012736c876558f2b61fc7b2226098a9fcce58bf1ec3edec5d7b51b7735fc5a4",
+          "toSha256": "367c6d61640c50b57daf92b581900fdb2b3ccda30c59595f6299d0ec8526b75c",
+          "reason": "User selected Pi Coding Agent inside Orca; replace generic prompts with Pi template guide and host-compatible fallback. Original imported hash retained."
+        },
+        {
+          "date": "2026-11-02",
+          "at": "17:12 GMT+8",
+          "fromSha256": "367c6d61640c50b57daf92b581900fdb2b3ccda30c59595f6299d0ec8526b75c",
+          "toSha256": "ad7e8da8dfaa4f58e9a6186476c8647c552d30a0f4596816193ce825011cc509",
+          "reason": "User approved ADR002: defer macOS/Debian native functional verification, retain code/review and Windows evidence, plan GitHub Actions Release builds."
+        },
+        {
+          "date": "2026-11-03",
+          "at": "01:49 GMT+8",
+          "fromSha256": "ad7e8da8dfaa4f58e9a6186476c8647c552d30a0f4596816193ce825011cc509",
+          "toSha256": "b3261562dd75ff7eeffe27cf6eb69e93c5a3dab4e882f86d98a36390ecdd38a4",
+          "reason": "User-approved ADR003 separates development-machine runtime/credentials from clean Windows release verification; fixes matching premature gates."
+        }
+      ]
+    }
+  ],
+  "promptTemplateBundle": {
+    "updatedAt": "2026-11-20",
+    "validationScope": "Static routing only; Orca template reload/execution not verified",
+    "templates": [
+      {
+        "path": ".pi/prompts/pov-fix.md",
+        "sha256": "e25dc0f1d97524a480e868f2d1b2fa7b56563960f1a15c312b91226a23840269"
+      },
+      {
+        "path": ".pi/prompts/pov-gate.md",
+        "sha256": "86477b5beb26100b57d0afd94086b01a20c5577d13f5329ba6191729af1f7a79"
+      },
+      {
+        "path": ".pi/prompts/pov-handoff.md",
+        "sha256": "33eaa92582743b57fa4079d8ee0483b24856ea70fbc24b0cd003a0a4913b01df"
+      },
+      {
+        "path": ".pi/prompts/pov-implement.md",
+        "sha256": "f113700925bc58c70723f68238c24c2d207d014d26684cbdcd3f2d5aa2f65b8a"
+      },
+      {
+        "path": ".pi/prompts/pov-resume.md",
+        "sha256": "2442e65b62c772bc53b7323c5e8fe8188d3afca35859b76760c69d49303303e3"
+      },
+      {
+        "path": ".pi/prompts/pov-review.md",
+        "sha256": "dfb82c79f40a0830acc49fe706627bff6ddde6ce0a944ff13974e3969b7432c8"
+      },
+      {
+        "path": ".pi/prompts/pov-start.md",
+        "sha256": "a82e96d58cfc060c1b7f6f00a06cbc1331cd7db8764fdc59b2bcfdd5b59b604d"
+      }
+    ],
+    "revisions": [
+      {
+        "date": "2026-11-02",
+        "reason": "ADR002 scope in implement/review/fix/gate prompts; no Orca runtime validation.",
+        "previousTemplates": [
+          {
+            "path": ".pi/prompts/pov-fix.md",
+            "sha256": "d4cc7f157844425776d1629785cbc20d525c595d1823a2e99e1f8175fcdce909"
+          },
+          {
+            "path": ".pi/prompts/pov-gate.md",
+            "sha256": "52252b158ed110d46bd241d798e1f0352ab8242f5550390b5e847ce7e6ed3249"
+          },
+          {
+            "path": ".pi/prompts/pov-handoff.md",
+            "sha256": "33eaa92582743b57fa4079d8ee0483b24856ea70fbc24b0cd003a0a4913b01df"
+          },
+          {
+            "path": ".pi/prompts/pov-implement.md",
+            "sha256": "142be191ac4ce570afc9dfe44e2b188a9ffbf5dacff4bdaf60089f86f7d9ed75"
+          },
+          {
+            "path": ".pi/prompts/pov-resume.md",
+            "sha256": "61d8c9c85bedad64ca1a5f45a2a98e57c0928e939cadfbc3326b75fdc67b871d"
+          },
+          {
+            "path": ".pi/prompts/pov-review.md",
+            "sha256": "1b0c950f26a025bdb788fa8502a2a3a2ff72f012ead1e24a09d88dea901d7922"
+          },
+          {
+            "path": ".pi/prompts/pov-start.md",
+            "sha256": "a82e96d58cfc060c1b7f6f00a06cbc1331cd7db8764fdc59b2bcfdd5b59b604d"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-03",
+        "reason": "ADR003 scope and non-dependent same-round continuation; no host template loading verification",
+        "previousTemplates": [
+          {
+            "path": ".pi/prompts/pov-fix.md",
+            "sha256": "a3d7fa90fc34d5d04cbc1d89af6043f19702c9c1ab215fb6fdad37c2f28b0578"
+          },
+          {
+            "path": ".pi/prompts/pov-gate.md",
+            "sha256": "0c72eb264155f32b7880563b9126934c986aebd65dc4f4ee9b952c8321009480"
+          },
+          {
+            "path": ".pi/prompts/pov-handoff.md",
+            "sha256": "33eaa92582743b57fa4079d8ee0483b24856ea70fbc24b0cd003a0a4913b01df"
+          },
+          {
+            "path": ".pi/prompts/pov-implement.md",
+            "sha256": "a87e8ee6ff8e0f5d1d56f839a5cb6670524e2cdfd018462b144d4f1f66a24533"
+          },
+          {
+            "path": ".pi/prompts/pov-resume.md",
+            "sha256": "61d8c9c85bedad64ca1a5f45a2a98e57c0928e939cadfbc3326b75fdc67b871d"
+          },
+          {
+            "path": ".pi/prompts/pov-review.md",
+            "sha256": "a90a401bcf29d439fe7e9eb3c14071991820825328e106ec2da9d7ec27e34152"
+          },
+          {
+            "path": ".pi/prompts/pov-start.md",
+            "sha256": "a82e96d58cfc060c1b7f6f00a06cbc1331cd7db8764fdc59b2bcfdd5b59b604d"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-03",
+        "reason": "B02-R2-E01: user explicitly confirmed the observed pov-review wording removal was authorized; retain current template and rebind evidence. No product/model-provider change or round/Gate approval inferred.",
+        "source": "User confirmation: 是我授权的修改，继续处理。",
+        "scope": "One existing template sentence removed; all other template hashes and independent-review/security requirements unchanged; no claim of Orca runtime reload.",
+        "exactRemoval": "后端由用户选择GPT-6 Astra，前端由用户新建Kimi 3.1 Pro会话；",
+        "previousTemplates": [
+          {
+            "path": ".pi/prompts/pov-review.md",
+            "sha256": "ab9ddda0eac388190f7f5386ac364f6f7e0ca2d5500f14e2793c7dd1a80e1916"
+          }
+        ],
+        "updatedTemplates": [
+          {
+            "path": ".pi/prompts/pov-review.md",
+            "sha256": "dfb82c79f40a0830acc49fe706627bff6ddde6ce0a944ff13974e3969b7432c8"
+          }
+        ],
+        "evidenceRef": "docs/harness/rounds/B02.md#11-r2-e01模板授权确认与审查目标重绑定"
+      }
+    ]
+  },
+  "approvedAmendments": [
+    {
+      "path": "docs/adr/002-platform-validation-and-release-builds.md",
+      "approvedByUserAt": "2026-11-02T17:12:00+08:00",
+      "sha256": "38bf98007f8ad603f744b4da1f8c58350d4018a6be64c527d2287de6a0753545",
+      "scope": "Platform verification / future GitHub Actions Release builds, not gate approval"
+    },
+    {
+      "path": "docs/adr/003-development-vs-release-validation.md",
+      "approvedByUserAt": "2026-11-03T01:49:00+08:00",
+      "sha256": "d4817d0cffebf180d8b20e7a3f9bf6b77f388dc8442a03681134a82cd96a1f1e",
+      "scope": "Windows clean/no-Node compatibility deferred to V01/V02 VM/limited distribution; real credentials retained; no gate/credential/distribution execution approval"
+    }
+  ],
+  "repairRoundPlanningRevisions": [
+    {
+      "date": "2026-11-09",
+      "round": "B09-FIX-1",
+      "reason": "User requests repair plan/tasks and GPT-6 Astra implementation override; no repair/live/Gate approval claimed",
+      "template": {
+        "path": ".pi/prompts/pov-fix.md",
+        "fromSha256": "d5b70025d1e18b666d53f348e2262216f6c0c12f99110b108ea62ce2fa3f12dc",
+        "toSha256": "7ae3291bb32fd0dd0d97a7cd4cb5ec2f3c3fa89c735f67641c86f3b1d43a6776"
+      },
+      "documents": [
+        {
+          "path": "docs/plans/2026-11-09-b09-fix-1.md",
+          "sha256": "46707732e9f85a87216b070511a992dc5e8708dde03e015d8819763d8c227477"
+        },
+        {
+          "path": "docs/harness/rounds/B09-FIX-1.md",
+          "sha256": "0583eb76534e34bdf7ae207c8d1e5b1ec4cf480720634c29b181ea8afbf1b4b6"
+        }
+      ],
+      "issuesSha256": "9b6288d95c4226baa57dc67beaa15c2b149b0fc19c4ed74cfae0f3724645a025"
+    },
+    {
+      "date": "2026-11-15",
+      "round": "B09-FIX-2",
+      "reason": "User administratively terminates FIX-1 after result audit and requests design-level redesign executed only by Orca Pi",
+      "scope": "documentation/metadata only; no product repair, tests, live authorization or Gate approval",
+      "predecessorDisposition": "terminated_without_acceptance",
+      "documents": [
+        {
+          "path": "docs/harness/reviews/B09-FIX-1-closeout.md",
+          "sha256": "4cd5707e7622bf4ff57c2cd4c864fc372c9968c1a84f75edbd67b7e1fe0576b2"
+        },
+        {
+          "path": "docs/design/b09-fix-2-contract-redesign.md",
+          "sha256": "9a37fbd70ca80f35f094bbd860e7a6e02e48f2bc63535a7def20bdeab6a4d726"
+        },
+        {
+          "path": "docs/plans/2026-11-15-b09-fix-2.md",
+          "sha256": "5f3c92bc0391761f7021a7a9df5baf348d29c4ad2f4c022eef33d6a3c81bccd6"
+        },
+        {
+          "path": "docs/harness/rounds/B09-FIX-2.md",
+          "sha256": "04688ac07b37503a61438af4b5837c92d56da408845cd8a42e283074b58724f6"
+        }
+      ],
+      "template": {
+        "path": ".pi/prompts/pov-fix.md",
+        "fromSha256": "7ae3291bb32fd0dd0d97a7cd4cb5ec2f3c3fa89c735f67641c86f3b1d43a6776",
+        "toSha256": "16d150c21f6b59f252ce1cca18fe0310fdff725e58b6c64a0b48729f19996c3f"
+      },
+      "preservedHistory": [
+        {
+          "source": "AGENTS.md",
+          "archive": "memory/agents-history-2026-11-15.md",
+          "sha256": "9328e4d5ea91696a0f75bbc739dc2866e8faf4e843f98e11d8cbf6ebf7a3f419"
+        },
+        {
+          "source": "docs/harness/project-memory.md",
+          "archive": "memory/project-context-history-2026-11-15.md",
+          "sha256": "4cdb5bcd22c9a307627aa55fbec1b001e61b5dd7821f78cc387d484869261ae4"
+        },
+        {
+          "source": "docs/harness/status.json",
+          "archive": "docs/harness/history/B09-before-fix2-2026-11-15.json",
+          "sha256": "a2524204f09a063a509c1cc273fef362f79a4fc77b4cee6ff11f4fc1392d0c3d"
+        }
+      ],
+      "declarationDebtOwner": "B09-FIX-2 F08/F09"
+    }
+  ],
+  "executionPlanningAmendments": [
+    {
+      "date": "2026-11-18",
+      "round": "B09-FIX-2",
+      "scope": "user-approved scheduling change only; R17 needs_evidence retained",
+      "documents": [
+        {
+          "path": "docs/plans/2026-11-18-b09-fix-2-execution-amendment.md",
+          "sha256": "007056e86b7e7fa178197c75ba6855922ca616da509d9708d6e1fbbeaed5e027"
+        },
+        {
+          "path": "docs/harness/rounds/B09-FIX-2-current.md",
+          "sha256": "fc00443cbf81d75b004ccdb907c1d4852db489a0865182093c13593b6174e3c0"
+        }
+      ],
+      "reviewReport": {
+        "path": "docs/harness/reviews/B09-FIX-2.md",
+        "sha256": "5b64ac5bb0add085f5be72127494fd2b4507bd359a8013f1a23e83a2f00072a3",
+        "bytes": 321817
+      },
+      "preChangeStatus": {
+        "path": "docs/harness/history/B09-before-2026-11-18-replan.json",
+        "sha256": "0d292761a67b05b6ffa02b885e82b24115611cdb6d64508965ab346ed21cf81d"
+      },
+      "sourceUnchanged": "4f6cc3adb77ee3468b16afeda681a7e935c612bbe92c10044c3477a4a72ab36d",
+      "noProductExecution": true
+    },
+    {
+      "date": "2026-11-20",
+      "round": "B09-FIX-2",
+      "scope": "R29 cross-layer delivery and stop rule only",
+      "documents": [
+        {
+          "path": "docs/plans/2026-11-20-b09-r29-cross-layer-acceptance.md",
+          "sha256": "ecd26a8154670e52861315de9b4b38abebb0312ea62543ae77484236894a1415"
+        },
+        {
+          "path": "docs/harness/rounds/B09-FIX-2-current.md",
+          "sha256": "4d6f622e929b37c99e1891c947f71f33536f905d2c39131419799280e8d4ef9f"
+        },
+        {
+          "path": "docs/plans/2026-11-18-b09-fix-2-execution-amendment.md",
+          "sha256": "78bbac5edad3ba4c8ef96671ed9904888da7fa7c41abc3060a0107d2745f8314"
+        }
+      ],
+      "reviewReport": {
+        "path": "docs/harness/reviews/B09-FIX-2.md",
+        "sha256": "569af08c0c5a0f5bd8db41758b33eb493f0a22a3201b5e44ea5c7946ba96af1b",
+        "bytes": 564654
+      },
+      "sourceUnchanged": "a6b538c3dfd02fa2a9f051c75753faa02d97b9ef166a7085464087ff6b8f3ca1",
+      "noProductExecution": true
+    },
+    {
+      "date": "2026-11-21",
+      "round": "B09-FIX-2",
+      "scope": "section 60 evidence ownership and bounded review only",
+      "documents": [
+        {
+          "path": "docs/plans/2026-11-21-b09-evidence-and-first-slice.md",
+          "sha256": "cdfc397e798f191a906ffd79b567d62fd66d96d0b0955af24ceedcc674cb7548"
+        },
+        {
+          "path": "docs/harness/rounds/B09-FIX-2-current.md",
+          "sha256": "6c9f3405b7f17ee8e424bc3d30fb12c1bd9204bbf2f8e5d1e06546b580761aad"
+        }
+      ],
+      "reviewReport": {
+        "path": "docs/harness/reviews/B09-FIX-2.md",
+        "sha256": "8f905545ba831647dc0377412eed5813a85b2d15515bddd9b7b366ca2b9bb4fc",
+        "bytes": 820252
+      },
+      "noProductExecution": true
+    }
+  ]
+}

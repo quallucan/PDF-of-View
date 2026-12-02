@@ -1,0 +1,1715 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdf-of-view.invalid/design/b09-fix-2-draft",
+  "$comment": "F02 DESIGN DRAFT ONLY. No production import. Schema does not prove ownership, lifecycle, lexical predicates, accounting, authorization or SDK feasibility. See ADR013/014.",
+  "$defs": {
+    "documentBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paperId",
+        "documentVersionId",
+        "parseArtifactId",
+        "pdfSha256"
+      ],
+      "properties": {
+        "paperId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "documentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "parseArtifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "blockId",
+        "quote"
+      ],
+      "properties": {
+        "blockId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      }
+    },
+    "number": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rawText",
+        "unit",
+        "condition",
+        "evidenceBlockId"
+      ],
+      "properties": {
+        "rawText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceBlockId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "nature",
+        "text",
+        "evidence",
+        "missingEvidenceReason",
+        "numbers"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "nature": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numbers": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/number"
+          }
+        }
+      }
+    },
+    "claimDomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "nature",
+        "text",
+        "evidence",
+        "missingEvidenceReason",
+        "numbers"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "reported",
+            "unknown",
+            "not_reported",
+            "not_applicable"
+          ]
+        },
+        "nature": {
+          "enum": [
+            "reported_fact",
+            "author_interpretation",
+            "model_inference"
+          ]
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numbers": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/number"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "text": {
+                "type": "null"
+              },
+              "numbers": {
+                "type": "array",
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "reported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "rawValue",
+        "evidenceBlockIds",
+        "missingEvidenceReason"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "rawValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "evidenceBlockIds": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "labelDomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "rawValue",
+        "evidenceBlockIds",
+        "missingEvidenceReason"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "venueType",
+            "articleForm",
+            "researchTypes",
+            "disciplines",
+            "topics"
+          ]
+        },
+        "rawValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "evidenceBlockIds": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "claims"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "metadata",
+            "background",
+            "methods",
+            "results",
+            "limitations",
+            "D0",
+            "D1"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        }
+      }
+    },
+    "sectionDomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "claims"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "metadata",
+            "background",
+            "methods",
+            "results",
+            "limitations",
+            "D0",
+            "D1"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/claimDomain"
+          }
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "documentVersionId",
+        "parseArtifactId",
+        "pdfSha256",
+        "sections",
+        "classification"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 2
+        },
+        "documentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "parseArtifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        },
+        "classification": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/label"
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "candidateDomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "documentVersionId",
+        "parseArtifactId",
+        "pdfSha256",
+        "sections",
+        "classification"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 2
+        },
+        "documentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "parseArtifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/sectionDomain"
+          }
+        },
+        "classification": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/labelDomain"
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "sectionIndex",
+        "claimIndex",
+        "numberIndex",
+        "labelIndex",
+        "field"
+      ],
+      "properties": {
+        "area": {
+          "enum": [
+            "global",
+            "claim",
+            "label"
+          ]
+        },
+        "sectionIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "claimIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numberIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "labelIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 31
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "field": {
+          "enum": [
+            "envelope",
+            "binding",
+            "scope",
+            "state",
+            "nature",
+            "text",
+            "evidence",
+            "missingEvidenceReason",
+            "numbers",
+            "rawText",
+            "unit",
+            "condition",
+            "dimension",
+            "rawValue",
+            "canonicalValue",
+            "lifecycle"
+          ]
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ruleId",
+        "stage",
+        "path",
+        "severity",
+        "repairability"
+      ],
+      "properties": {
+        "ruleId": {
+          "enum": [
+            "G01",
+            "G02",
+            "G03",
+            "G04",
+            "G05",
+            "V01",
+            "V02",
+            "V03",
+            "V04",
+            "V05",
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "C01",
+            "C02",
+            "R01",
+            "L01",
+            "L02",
+            "L03",
+            "A01",
+            "E01"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "transport",
+            "binding",
+            "scope",
+            "activity",
+            "domain",
+            "evidence",
+            "number",
+            "normalization",
+            "repair",
+            "settlement",
+            "budget",
+            "admission",
+            "applicability"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "severity": {
+          "enum": [
+            "fatal",
+            "rejection",
+            "unknown"
+          ]
+        },
+        "repairability": {
+          "enum": [
+            "domain",
+            "never"
+          ]
+        }
+      }
+    },
+    "nullableDigest": {
+      "anyOf": [{"type": "string", "pattern": "^[a-f0-9]{64}$"}, {"type": "null"}]
+    },
+    "nullableRef": {
+      "anyOf": [{"type": "string", "minLength": 1, "maxLength": 256}, {"type": "null"}]
+    },
+    "candidateLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sections", "labelDimensions"],
+      "properties": {
+        "sections": {
+          "type": "array", "minItems": 1, "maxItems": 7,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["kind", "claimCount"],
+            "properties": {
+              "kind": {"enum": ["metadata", "background", "methods", "results", "limitations", "D0", "D1"]},
+              "claimCount": {"type": "integer", "minimum": 1, "maximum": 8}
+            }
+          }
+        },
+        "labelDimensions": {
+          "type": "array", "minItems": 0, "maxItems": 32,
+          "items": {"enum": ["venueType", "articleForm", "researchTypes", "disciplines", "topics", null]}
+        }
+      }
+    },
+    "projection": {
+      "type": "object", "additionalProperties": false,
+      "required": ["attemptId", "candidateDigest", "validationReportDigest", "selectionReason"],
+      "properties": {
+        "attemptId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$", "maxLength": 128},
+        "candidateDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "validationReportDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "selectionReason": {"enum": ["initial", "repair_accepted", "fallback_previous"]}
+      }
+    },
+    "failureReason": {
+      "enum": ["model_failed", "host_rejected", "publication_blocked", "comparison_mismatch", "readback_failed", "prior_stage_failed", "cancelled", "deadline_exceeded", "preparation_failed"]
+    },
+    "publicationStep": {
+      "type": "object", "additionalProperties": false, "required": ["state", "reason"],
+      "properties": {
+        "state": {"enum": ["available", "failed", "not_reached"]},
+        "reason": {"anyOf": [{"$ref": "#/$defs/failureReason"}, {"type": "null"}]}
+      },
+      "allOf": [{"if": {"properties": {"state": {"const": "available"}}}, "then": {"properties": {"reason": {"type": "null"}}}, "else": {"properties": {"reason": {"$ref": "#/$defs/failureReason"}}}}]
+    },
+    "checkStep": {
+      "type": "object", "additionalProperties": false, "required": ["state", "reason"],
+      "properties": {
+        "state": {"enum": ["passed", "failed", "not_reached"]},
+        "reason": {"anyOf": [{"$ref": "#/$defs/failureReason"}, {"type": "null"}]}
+      },
+      "allOf": [{"if": {"properties": {"state": {"const": "passed"}}}, "then": {"properties": {"reason": {"type": "null"}}}, "else": {"properties": {"reason": {"$ref": "#/$defs/failureReason"}}}}]
+    },
+    "validationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "contractVersion",
+        "rulesSha256",
+        "candidateDigest",
+        "attemptId",
+        "layout",
+        "documentBinding",
+        "scope",
+        "outcome",
+        "issues",
+        "acceptedItems",
+        "rejectedItems",
+        "unvalidatedItems",
+        "truncated"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "kind": {
+          "const": "pov-analysis-validation-1"
+        },
+        "contractVersion": {
+          "const": "pov-analysis-candidate-2"
+        },
+        "rulesSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "candidateDigest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attemptId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$", "maxLength": 128},
+        "layout": {"anyOf": [{"$ref": "#/$defs/candidateLayout"}, {"type": "null"}]},
+        "documentBinding": {
+          "$ref": "#/$defs/documentBinding"
+        },
+        "scope": {
+          "enum": [
+            "overview",
+            "metadata",
+            "background",
+            "methods",
+            "results",
+            "limitations",
+            "D0",
+            "D1"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "accepted",
+            "partial",
+            "rejected",
+            "fatal"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "acceptedItems": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 88,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 8,
+            "pattern": "^(s[0-6]\\.c[0-7]|l([0-9]|[12][0-9]|3[01]))$"
+          },
+          "uniqueItems": true
+        },
+        "rejectedItems": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 88,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 8,
+            "pattern": "^(s[0-6]\\.c[0-7]|l([0-9]|[12][0-9]|3[01]))$"
+          },
+          "uniqueItems": true
+        },
+        "unvalidatedItems": {
+          "type": "array", "minItems": 0, "maxItems": 88, "uniqueItems": true,
+          "items": {"type": "string", "maxLength": 8, "pattern": "^(s[0-6]\\.c[0-7]|l([0-9]|[12][0-9]|3[01]))$"}
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"outcome": {"enum": ["accepted", "partial", "rejected"]}}}, "then": {"properties": {"candidateDigest": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "layout": {"$ref": "#/$defs/candidateLayout"}}}},
+        {"if": {"properties": {"outcome": {"const": "accepted"}}}, "then": {"properties": {"truncated": {"const": false}, "rejectedItems": {"type": "array", "maxItems": 0}, "unvalidatedItems": {"type": "array", "maxItems": 0}}}},
+        {"if": {"properties": {"outcome": {"const": "fatal"}}}, "then": {"properties": {"acceptedItems": {"type": "array", "maxItems": 0}}}},
+        {"if": {"properties": {"truncated": {"const": false}}}, "then": {"properties": {"unvalidatedItems": {"type": "array", "maxItems": 0}}}}
+      ]
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requests",
+        "toolCalls",
+        "tokens",
+        "costUsd"
+      ],
+      "properties": {
+        "requests": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "toolCalls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2097152
+        },
+        "costUsd": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attemptId",
+        "attemptIndex",
+        "grantId",
+        "execution",
+        "candidate",
+        "candidateDigest",
+        "validationReportDigest",
+        "settlement",
+        "receiptDigest",
+        "knownUsage",
+        "reservation",
+        "dispatchWitness",
+        "firstFailure",
+        "cleanup",
+        "startedAtMs",
+        "endedAtMs"
+      ],
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "attemptIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "grantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "execution": {
+          "enum": [
+            "not_started",
+            "running",
+            "completed",
+            "failed",
+            "cancelled",
+            "timed_out"
+          ]
+        },
+        "candidate": {
+          "enum": [
+            "absent",
+            "received",
+            "rejected",
+            "accepted"
+          ]
+        },
+        "candidateDigest": {"$ref": "#/$defs/nullableDigest"},
+        "validationReportDigest": {"$ref": "#/$defs/nullableDigest"},
+        "settlement": {
+          "enum": [
+            "not_applicable",
+            "known",
+            "unknown"
+          ]
+        },
+        "receiptDigest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "knownUsage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/usage"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reservation": {
+          "$ref": "#/$defs/usage"
+        },
+        "dispatchWitness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "observedRequests"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not_dispatched_proven",
+                "started",
+                "indeterminate"
+              ]
+            },
+            "observedRequests": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            }
+          }
+        },
+        "firstFailure": {
+          "anyOf": [
+            {
+              "enum": [
+                "ANALYSIS_SCHEMA_INVALID",
+                "ANALYSIS_VERSION_MISMATCH",
+                "ANALYSIS_SCOPE_MISMATCH",
+                "ANALYSIS_RESULT_LIMIT",
+                "ANALYSIS_TIMEOUT",
+                "ANALYSIS_QUOTE_MISMATCH",
+                "ANALYSIS_NOT_REPORTED_UNSUPPORTED",
+                "ANALYSIS_D1_NUMBERS_REQUIRED",
+                "ANALYSIS_MISSING_EVIDENCE_REASON",
+                "ANALYSIS_EVIDENCE_UNKNOWN",
+                "ANALYSIS_NUMBER_MISMATCH",
+                "ANALYSIS_UNIT_MISMATCH",
+                "ANALYSIS_CONDITION_MISMATCH",
+                "ANALYSIS_CLASSIFICATION_INVALID",
+                "ANALYSIS_INPUT_CHANGED",
+                "B09_EVAL_RECEIPT_REQUIRED",
+                "B09_EVAL_PROTOCOL_EVIDENCE_REQUIRED",
+                "ANALYSIS_BUDGET_EXHAUSTED",
+                "B09_EVAL_REPORT_INVALID",
+                "EVIDENCE_APPLICABILITY_INDETERMINATE",
+                "MODEL_TOOL_FAILED",
+                "MODEL_NETWORK_ERROR",
+                "MODEL_INVALID_RESPONSE",
+                "MODEL_OUTPUT_LIMIT",
+                "MODEL_REQUEST_LIMIT",
+                "MODEL_CANCELLED",
+                "MODEL_DEADLINE_EXCEEDED",
+                "ANALYSIS_CANCELLED",
+                "ANALYSIS_MODEL_FAILED",
+                "repair_not_started_budget_insufficient",
+                "repair_not_started_feasibility_unproven",
+                "MODEL_AUTH_REQUIRED",
+                "MODEL_AUTH_FAILED",
+                "MODEL_RATE_LIMITED",
+                "MODEL_CONTEXT_LIMIT",
+                "MODEL_TIMEOUT",
+                "MODEL_DEADLINE_INVALID",
+                "MODEL_PROVIDER_UNAVAILABLE",
+                "MODEL_ENDPOINT_DENIED",
+                "MODEL_RESOURCE_DENIED",
+                "MODEL_BUDGET_LIMIT",
+                "MODEL_SCOPE_INVALID",
+                "MODEL_PRICE_UNKNOWN",
+                "MODEL_BUSY",
+                "MODEL_WORKER_FAILED",
+                "MODEL_SESSION_POLICY_FAILED",
+                "MODEL_FAILED",
+                "CREDENTIAL_CHANGED"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cleanup": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "workerExited"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not_started",
+                "exited",
+                "failed",
+                "unknown"
+              ]
+            },
+            "workerExited": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "startedAtMs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endedAtMs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "settlement": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "receiptDigest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "knownUsage": {
+                "$ref": "#/$defs/usage"
+              },
+              "execution": {
+                "const": "completed"
+              },
+              "cleanup": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "workerExited"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "exited"
+                  },
+                  "workerExited": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution": {
+                "const": "not_started"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "settlement": {
+                "const": "not_applicable"
+              },
+              "receiptDigest": {
+                "type": "null"
+              },
+              "knownUsage": {
+                "type": "null"
+              },
+              "dispatchWitness": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "observedRequests"
+                ],
+                "properties": {
+                  "status": {
+                    "const": "not_dispatched_proven"
+                  },
+                  "observedRequests": {
+                    "const": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "attemptLedger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "parentRunId",
+        "policyVersion",
+        "identity",
+        "deadlineAtMs",
+        "attempts",
+        "totals"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "kind": {
+          "const": "pov-analysis-attempt-ledger-1"
+        },
+        "parentRunId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "policyVersion": {
+          "const": "pov-analysis-attempt-policy-1"
+        },
+        "identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "documentBinding",
+            "sourceSha256",
+            "harnessSha256",
+            "candidateSchemaSha256",
+            "rulesSha256",
+            "configSha256",
+            "datasetSha256",
+            "budgetSha256"
+          ],
+          "properties": {
+            "documentBinding": {
+              "$ref": "#/$defs/documentBinding"
+            },
+            "sourceSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "harnessSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "candidateSchemaSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "rulesSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "configSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "datasetSha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "budgetSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "deadlineAtMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "attempts": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/attempt"
+          }
+        },
+        "totals": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "known",
+            "complete",
+            "knownSubtotal",
+            "reservations",
+            "dispatchWitnesses"
+          ],
+          "properties": {
+            "known": {
+              "type": "boolean"
+            },
+            "complete": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/usage"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "knownSubtotal": {
+              "$ref": "#/$defs/usage"
+            },
+            "reservations": {
+              "$ref": "#/$defs/usage"
+            },
+            "dispatchWitnesses": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            }
+          }
+        }
+      }
+    },
+    "attemptRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attemptId",
+        "attemptIndex",
+        "receiptDigest",
+        "eventsDigest"
+      ],
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "attemptIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "receiptDigest": {"$ref": "#/$defs/nullableDigest"},
+        "eventsDigest": {"$ref": "#/$defs/nullableDigest"}
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "api",
+        "startedAt",
+        "operationsEndedAt",
+        "analysisRunId",
+        "documentVersionId",
+        "pdfSha256",
+        "parseArtifactId",
+        "status",
+        "resultRef",
+        "comparisonRef",
+        "receiptsRef",
+        "eventsRef",
+        "readbackRef",
+        "ledgerRef",
+        "ledgerSha256",
+        "attemptRefs",
+        "usage",
+        "knownSubtotal",
+        "reservations",
+        "steps",
+        "comparisonPassed",
+        "independentReadback",
+        "credentialMode",
+        "keyPreserved"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "conference-review",
+            "letter-experiment"
+          ]
+        },
+        "api": {
+          "enum": [
+            "openai-completions",
+            "anthropic-messages"
+          ]
+        },
+        "startedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "operationsEndedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "analysisRunId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "documentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "parseArtifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "partial",
+            "failed"
+          ]
+        },
+        "resultRef": {"$ref": "#/$defs/nullableRef"},
+        "comparisonRef": {"$ref": "#/$defs/nullableRef"},
+        "receiptsRef": {"$ref": "#/$defs/nullableRef"},
+        "eventsRef": {"$ref": "#/$defs/nullableRef"},
+        "readbackRef": {"$ref": "#/$defs/nullableRef"},
+        "ledgerRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "ledgerSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "attemptRefs": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/attemptRef"
+          }
+        },
+        "usage": {"anyOf": [{"$ref": "#/$defs/usage"}, {"type": "null"}]},
+        "knownSubtotal": {"$ref": "#/$defs/usage"},
+        "reservations": {"$ref": "#/$defs/usage"},
+        "steps": {
+          "type": "object", "additionalProperties": false, "required": ["result", "comparison", "readback"],
+          "properties": {
+            "result": {"$ref": "#/$defs/publicationStep"},
+            "comparison": {"$ref": "#/$defs/checkStep"},
+            "readback": {"$ref": "#/$defs/checkStep"}
+          }
+        },
+        "comparisonPassed": {"type": ["boolean", "null"]},
+        "independentReadback": {"type": ["boolean", "null"]},
+        "credentialMode": {
+          "enum": [
+            "system",
+            "memory"
+          ]
+        },
+        "keyPreserved": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"steps": {"type": "object", "properties": {"result": {"type": "object", "properties": {"state": {"const": "available"}}}}}}}, "then": {"properties": {"resultRef": {"type": "string"}}}, "else": {"properties": {"resultRef": {"type": "null"}}}},
+        {"if": {"properties": {"steps": {"type": "object", "properties": {"comparison": {"type": "object", "properties": {"state": {"const": "not_reached"}}}}}}}, "then": {"properties": {"comparisonRef": {"type": "null"}, "comparisonPassed": {"type": "null"}}}, "else": {"properties": {"comparisonRef": {"type": "string"}, "comparisonPassed": {"type": "boolean"}}}},
+        {"if": {"properties": {"steps": {"type": "object", "properties": {"comparison": {"type": "object", "properties": {"state": {"const": "passed"}}}}}}}, "then": {"properties": {"comparisonPassed": {"const": true}}}},
+        {"if": {"properties": {"steps": {"type": "object", "properties": {"comparison": {"type": "object", "properties": {"state": {"const": "failed"}}}}}}}, "then": {"properties": {"comparisonPassed": {"const": false}}}},
+        {"if": {"properties": {"steps": {"type": "object", "properties": {"readback": {"type": "object", "properties": {"state": {"const": "not_reached"}}}}}}}, "then": {"properties": {"readbackRef": {"type": "null"}, "independentReadback": {"type": "null"}}}, "else": {"properties": {"readbackRef": {"type": "string"}, "independentReadback": {"type": "boolean"}}}},
+        {"if": {"properties": {"steps": {"type": "object", "properties": {"readback": {"type": "object", "properties": {"state": {"const": "passed"}}}}}}}, "then": {"properties": {"independentReadback": {"const": true}}}},
+        {"if": {"properties": {"steps": {"type": "object", "properties": {"readback": {"type": "object", "properties": {"state": {"const": "failed"}}}}}}}, "then": {"properties": {"independentReadback": {"const": false}}}},
+        {"if": {"properties": {"status": {"enum": ["completed", "partial"]}}}, "then": {"properties": {
+          "usage": {"$ref": "#/$defs/usage"}, "comparisonPassed": {"const": true}, "independentReadback": {"const": true},
+          "steps": {"type": "object", "properties": {"result": {"type": "object", "properties": {"state": {"const": "available"}}}, "comparison": {"type": "object", "properties": {"state": {"const": "passed"}}}, "readback": {"type": "object", "properties": {"state": {"const": "passed"}}}}},
+          "attemptRefs": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "object", "properties": {"receiptDigest": {"type": "string"}, "eventsDigest": {"type": "string"}}}}
+        }}}
+      ]
+    },
+    "evaluationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "generator",
+        "mock",
+        "evidenceMode",
+        "status",
+        "contractVersion",
+        "policyVersion",
+        "sourceFingerprint",
+        "buildReceiptSha256",
+        "sdkVersion",
+        "runtime",
+        "authorizationRef",
+        "authorizationSha256",
+        "dataset",
+        "startedAt",
+        "operationsEndedAt",
+        "endedAt",
+        "cases",
+        "notStartedCases",
+        "totals",
+        "knownSubtotal",
+        "reservations",
+        "permissionsClosedAfterOperation",
+        "totalsKnown",
+        "files"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 2
+        },
+        "kind": {
+          "const": "pov-analysis-evaluation-2"
+        },
+        "generator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mock": {
+          "type": "boolean"
+        },
+        "evidenceMode": {
+          "enum": [
+            "contract_fixture",
+            "provider_live"
+          ]
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "contractVersion": {
+          "const": "pov-analysis-candidate-2"
+        },
+        "policyVersion": {
+          "const": "pov-analysis-attempt-policy-1"
+        },
+        "sourceFingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "buildReceiptSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sdkVersion": {
+          "const": "1.4.0"
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodeVersion",
+            "sha256"
+          ],
+          "properties": {
+            "nodeVersion": {
+              "const": "v24.22.2"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "authorizationRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "authorizationSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "dataset": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "sha256",
+            "caseCount",
+            "license",
+            "scientificHumanReview"
+          ],
+          "properties": {
+            "id": {
+              "const": "b09-synthetic-annotations-v2"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "caseCount": {
+              "const": 2
+            },
+            "license": {
+              "const": "MIT"
+            },
+            "scientificHumanReview": {
+              "const": false
+            }
+          }
+        },
+        "startedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "operationsEndedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "endedAt": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        },
+        "notStartedCases": {
+          "type": "array", "minItems": 0, "maxItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "reason"],
+            "properties": {
+              "id": {"enum": ["conference-review", "letter-experiment"]},
+              "reason": {"enum": ["prior_failure", "preparation_failed", "cancelled", "deadline_exceeded"]}
+            }
+          }
+        },
+        "totals": {"anyOf": [{"$ref": "#/$defs/usage"}, {"type": "null"}]},
+        "knownSubtotal": {"$ref": "#/$defs/usage"},
+        "reservations": {"$ref": "#/$defs/usage"},
+        "permissionsClosedAfterOperation": {
+          "type": "boolean"
+        },
+        "totalsKnown": {
+          "type": "boolean"
+        },
+        "files": {
+          "type": "object",
+          "maxProperties": 4096,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"totalsKnown": {"const": false}}}, "then": {"properties": {"totals": {"type": "null"}, "status": {"const": "failed"}}}, "else": {"properties": {"totals": {"$ref": "#/$defs/usage"}}}},
+        {"if": {"properties": {"status": {"const": "passed"}}}, "then": {"properties": {
+          "totalsKnown": {"const": true}, "permissionsClosedAfterOperation": {"const": true},
+          "notStartedCases": {"type": "array", "maxItems": 0}, "cases": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object", "properties": {"status": {"enum": ["completed", "partial"]}}}}
+        }}}
+      ]
+    }
+  }
+}

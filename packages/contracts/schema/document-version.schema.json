@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdf-of-view.invalid/schema/document-version",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "paperId",
+    "pdfSha256",
+    "objectRef",
+    "byteLength",
+    "source",
+    "manuscript",
+    "pageCount",
+    "extractability",
+    "createdAt"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "paperId": { "$ref": "#/$defs/id" },
+    "pdfSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "objectRef": {
+      "type": "string",
+      "pattern": "^blobs/[a-f0-9]{2}/[a-f0-9]{64}$"
+    },
+    "byteLength": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "uri", "license"],
+      "properties": {
+        "kind": { "enum": ["local", "doi", "url"] },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^https?://[^\\s]+$",
+              "maxLength": 8192
+            },
+            { "type": "null" }
+          ]
+        },
+        "license": { "type": ["string", "null"], "maxLength": 2000 }
+      }
+    },
+    "manuscript": {
+      "enum": ["submitted", "accepted", "published", "preprint", "unknown"]
+    },
+    "pageCount": {
+      "anyOf": [
+        { "type": "integer", "minimum": 1, "maximum": 1000000 },
+        { "type": "null" }
+      ]
+    },
+    "extractability": {
+      "enum": ["unknown", "extractable", "not_extractable", "partial", "failed"]
+    },
+    "createdAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    }
+  }
+}

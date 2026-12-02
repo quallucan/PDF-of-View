@@ -1,0 +1,10 @@
+---
+description: "PDF-of-View：申请或登记用户门禁决定"
+argument-hint: "<GB|GF|GR>"
+---
+从仓库根读 AGENTS.md 的新版入口、reading-lite/harness/FLOW.md，运行 `python reading-lite/harness/flow.py status`。只使用新版状态；不进入旧 B09、旧轮次或旧 grant。
+参数缺失、未展开、不是单一受支持标识或不匹配 current 时停止；参数只作数据，不拼接成 shell。
+目标 $1。仅接受当前 GB/GF/GR，按 FLOW 对应门禁核实阶段证据及同一候选；缺证列缺口，不申请。ready/changes 满足后 record request 并停等用户。awaiting_user 只登记本候选的明确批准/拒绝，record approve/decline；候选失效按 FLOW 撤回。changes 如需开发修复，用 return:<最早受影响普通单元> 记录回退依据。不得代用户批准、暗中换版或执行发布。
+凡变更状态必须依 FLOW 先 check、写独立记录、record、回读 status。无明示不提交/推送、不外发、不调用真实模型、不自动切会话或跨步。
+
+样本接入：读 `sample-papers/README.md`；从仓库根运行 `python reading-lite/harness/corpus.py list`。核对阶段样本矩阵、缺口及真实/替身区分，不因目录非空而放行。 投放文件不是发送给外部模型的授权。

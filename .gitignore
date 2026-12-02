@@ -1,0 +1,38 @@
+# Dependencies and build output (reserved for future implementation)
+node_modules/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+dist/
+coverage/
+
+# Local evidence, private libraries and machine-specific runtime state
+/artifacts/
+/.local/
+/library/
+*.log
+
+# Secrets: use sanitized examples, never real credentials
+.env
+.env.*
+!.env.example
+!**/.env.example
+**/auth.json
+**/credentials.local.*
+*.key
+*.p12
+*.pfx
+*.pem
+
+# OS/editor-local state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Lockfiles, approved docs and lawful test fixtures should be committed.
+
+# Local operator-supplied PDF corpus (never package or publish)
+/sample-papers/*
+!/sample-papers/README.md

@@ -1,0 +1,61 @@
+name: Backend source checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  desktop-control:
+    name: Source checks (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-14]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm audit --audit-level=low
+      - run: npm run verify:round -- B01
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: backend-source-${{ matrix.os }}
+          path: artifacts/B01/
+          if-no-files-found: warn
+          retention-days: 7
+
+  debian-control:
+    name: Source checks (Debian 12 x64 container)
+    runs-on: ubuntu-24.04
+    container:
+      image: debian@sha256:a3bba7dc7dbcc1f37c2856c51fc9a7fac96608f50cb87b1b4e4d8b8c85ae988e
+    timeout-minutes: 15
+    steps:
+      # This is a build/control container, not a clean desktop acceptance target.
+      - name: Prepare control container
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git libstdc++6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.13.0'
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm audit --audit-level=low
+      - run: npm run verify:round -- B01
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: backend-source-debian12-x64
+          path: artifacts/B01/
+          if-no-files-found: warn
+          retention-days: 7

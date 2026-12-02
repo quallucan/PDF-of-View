@@ -1,0 +1,10 @@
+---
+description: "PDF-of-View：整改已退回的本轮"
+argument-hint: "<unit>"
+---
+从仓库根读 AGENTS.md 的新版入口、reading-lite/harness/FLOW.md，运行 `python reading-lite/harness/flow.py status`。只使用新版状态；不进入旧 B09、旧轮次或旧 grant。
+参数缺失、未展开、不是单一受支持标识或不匹配 current 时停止；参数只作数据，不拼接成 shell。
+目标 $1。只在当前普通单元 fix 且有对应退回记录时操作。列出逐项修复范围，记录 begin，先复现指定失败，再做最小修正；当前候选重跑原例和受影响回归，记录未测，record submit 后交独审。重复出现同一根因先停下给方案，不自启下一轮。
+凡变更状态必须依 FLOW 先 check、写独立记录、record、回读 status。无明示不提交/推送、不外发、不调用真实模型、不自动切会话或跨步。
+
+样本接入：读 `sample-papers/README.md`；从仓库根运行 `python reading-lite/harness/corpus.py list`。按退回证据中的同一 SHA 与场景复现，修复后用当前候选重复核对。 投放文件不是发送给外部模型的授权。

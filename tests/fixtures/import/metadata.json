@@ -1,0 +1,70 @@
+{
+  "crossref": {
+    "status": "ok",
+    "message-type": "work",
+    "message": {
+      "DOI": "10.5555/POV.001",
+      "title": ["Owned synthetic article"],
+      "author": [
+        {
+          "given": "甲",
+          "family": "Author",
+          "affiliation": [{ "name": "Unit B" }]
+        },
+        {
+          "given": "乙",
+          "family": "Author",
+          "affiliation": [{ "name": "Unit A" }]
+        }
+      ],
+      "published-online": { "date-parts": [[2024]] },
+      "published-print": { "date-parts": [[2025, 2, 3]] },
+      "created": { "date-parts": [[2026, 11, 3]] },
+      "type": "journal-article",
+      "container-title": ["Synthetic Journal"],
+      "subject": ["synthetic subject"],
+      "license": [{ "URL": "https://creativecommons.org/licenses/by/4.0/" }],
+      "link": [
+        {
+          "URL": "https://papers.example.org/pov.pdf",
+          "content-type": "application/pdf",
+          "content-version": "vor"
+        }
+      ]
+    }
+  },
+  "datacite": {
+    "data": {
+      "id": "10.12345/pov-data",
+      "type": "dois",
+      "attributes": {
+        "doi": "10.12345/pov-data",
+        "titles": [{ "title": "Owned DataCite fixture" }],
+        "creators": [
+          { "name": "Fixture Group", "affiliation": [{ "name": "Data Unit" }] }
+        ],
+        "publicationYear": 2023,
+        "dates": [{ "date": "2024-06", "dateType": "Issued" }],
+        "publisher": { "name": "Synthetic Publisher" },
+        "types": { "resourceTypeGeneral": "Text", "resourceType": "Article" },
+        "subjects": [{ "subject": "fixture" }],
+        "rightsList": [
+          { "rightsUri": "https://creativecommons.org/publicdomain/zero/1.0/" }
+        ],
+        "contentUrl": ["https://papers.example.org/data.pdf"]
+      }
+    }
+  },
+  "unpaywall": {
+    "doi": "10.5555/pov.001",
+    "is_oa": true,
+    "best_oa_location": {
+      "url_for_pdf": "https://papers.example.org/pov.pdf",
+      "url_for_landing_page": "https://papers.example.org/article",
+      "license": "cc-by",
+      "version": "publishedVersion",
+      "host_type": "publisher"
+    },
+    "oa_locations": []
+  }
+}

@@ -1,0 +1,952 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdf-of-view.invalid/analysis-candidate-v2",
+  "$ref": "#/$defs/candidate",
+  "$defs": {
+    "documentBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paperId",
+        "documentVersionId",
+        "parseArtifactId",
+        "pdfSha256"
+      ],
+      "properties": {
+        "paperId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "documentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "parseArtifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blockId", "quote"],
+      "properties": {
+        "blockId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      }
+    },
+    "number": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rawText", "unit", "condition", "evidenceBlockId"],
+      "properties": {
+        "rawText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidenceBlockId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "nature",
+        "text",
+        "evidence",
+        "missingEvidenceReason",
+        "numbers"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "nature": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numbers": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/number"
+          }
+        }
+      }
+    },
+    "claimDomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "nature",
+        "text",
+        "evidence",
+        "missingEvidenceReason",
+        "numbers"
+      ],
+      "properties": {
+        "state": {
+          "enum": ["reported", "unknown", "not_reported", "not_applicable"]
+        },
+        "nature": {
+          "enum": ["reported_fact", "author_interpretation", "model_inference"]
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numbers": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/number"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "text": {
+                "type": "null"
+              },
+              "numbers": {
+                "type": "array",
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "reported"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "rawValue",
+        "evidenceBlockIds",
+        "missingEvidenceReason"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "rawValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "evidenceBlockIds": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "labelDomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "rawValue",
+        "evidenceBlockIds",
+        "missingEvidenceReason"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "venueType",
+            "articleForm",
+            "researchTypes",
+            "disciplines",
+            "topics"
+          ]
+        },
+        "rawValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "evidenceBlockIds": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "uniqueItems": true
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "claims"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "metadata",
+            "background",
+            "methods",
+            "results",
+            "limitations",
+            "D0",
+            "D1"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        }
+      }
+    },
+    "sectionDomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "claims"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "metadata",
+            "background",
+            "methods",
+            "results",
+            "limitations",
+            "D0",
+            "D1"
+          ]
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/claimDomain"
+          }
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "documentVersionId",
+        "parseArtifactId",
+        "pdfSha256",
+        "sections",
+        "classification"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 2
+        },
+        "documentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "parseArtifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        },
+        "classification": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/label"
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "candidateDomain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "documentVersionId",
+        "parseArtifactId",
+        "pdfSha256",
+        "sections",
+        "classification"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 2
+        },
+        "documentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "parseArtifactId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "pdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/sectionDomain"
+          }
+        },
+        "classification": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/labelDomain"
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "sectionIndex",
+        "claimIndex",
+        "numberIndex",
+        "labelIndex",
+        "field"
+      ],
+      "properties": {
+        "area": {
+          "enum": ["global", "claim", "label"]
+        },
+        "sectionIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "claimIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numberIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "labelIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 31
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "field": {
+          "enum": [
+            "envelope",
+            "binding",
+            "scope",
+            "state",
+            "nature",
+            "text",
+            "evidence",
+            "missingEvidenceReason",
+            "numbers",
+            "rawText",
+            "unit",
+            "condition",
+            "dimension",
+            "rawValue",
+            "canonicalValue",
+            "lifecycle"
+          ]
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ruleId", "stage", "path", "severity", "repairability"],
+      "properties": {
+        "ruleId": {
+          "enum": [
+            "G01",
+            "G02",
+            "G03",
+            "G04",
+            "G05",
+            "V01",
+            "V02",
+            "V03",
+            "V04",
+            "V05",
+            "N01",
+            "N02",
+            "N03",
+            "N04",
+            "N05",
+            "N06",
+            "C01",
+            "C02",
+            "R01",
+            "L01",
+            "L02",
+            "L03",
+            "A01",
+            "E01"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "transport",
+            "binding",
+            "scope",
+            "activity",
+            "domain",
+            "evidence",
+            "number",
+            "normalization",
+            "repair",
+            "settlement",
+            "budget",
+            "admission",
+            "applicability"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "severity": {
+          "enum": ["fatal", "rejection", "unknown"]
+        },
+        "repairability": {
+          "enum": ["domain", "never"]
+        }
+      }
+    },
+    "candidateLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sections", "labelDimensions"],
+      "properties": {
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "claimCount"],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "metadata",
+                  "background",
+                  "methods",
+                  "results",
+                  "limitations",
+                  "D0",
+                  "D1"
+                ]
+              },
+              "claimCount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              }
+            }
+          }
+        },
+        "labelDimensions": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "enum": [
+              "venueType",
+              "articleForm",
+              "researchTypes",
+              "disciplines",
+              "topics",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attemptId",
+        "candidateDigest",
+        "validationReportDigest",
+        "selectionReason"
+      ],
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "candidateDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "validationReportDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "selectionReason": {
+          "enum": ["initial", "repair_accepted", "fallback_previous"]
+        }
+      }
+    },
+    "validationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "kind",
+        "contractVersion",
+        "rulesSha256",
+        "candidateDigest",
+        "attemptId",
+        "layout",
+        "documentBinding",
+        "scope",
+        "outcome",
+        "issues",
+        "acceptedItems",
+        "rejectedItems",
+        "unvalidatedItems",
+        "truncated"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "kind": {
+          "const": "pov-analysis-validation-1"
+        },
+        "contractVersion": {
+          "const": "pov-analysis-candidate-2"
+        },
+        "rulesSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "candidateDigest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+          "maxLength": 128
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/candidateLayout"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentBinding": {
+          "$ref": "#/$defs/documentBinding"
+        },
+        "scope": {
+          "enum": [
+            "overview",
+            "metadata",
+            "background",
+            "methods",
+            "results",
+            "limitations",
+            "D0",
+            "D1"
+          ]
+        },
+        "outcome": {
+          "enum": ["accepted", "partial", "rejected", "fatal"]
+        },
+        "issues": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "acceptedItems": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 88,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 8,
+            "pattern": "^(s[0-6]\\.c[0-7]|l([0-9]|[12][0-9]|3[01]))$"
+          },
+          "uniqueItems": true
+        },
+        "rejectedItems": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 88,
+          "items": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 8,
+            "pattern": "^(s[0-6]\\.c[0-7]|l([0-9]|[12][0-9]|3[01]))$"
+          },
+          "uniqueItems": true
+        },
+        "unvalidatedItems": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 88,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 8,
+            "pattern": "^(s[0-6]\\.c[0-7]|l([0-9]|[12][0-9]|3[01]))$"
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "enum": ["accepted", "partial", "rejected"]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "candidateDigest": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "layout": {
+                "$ref": "#/$defs/candidateLayout"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "accepted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "truncated": {
+                "const": false
+              },
+              "rejectedItems": {
+                "type": "array",
+                "maxItems": 0
+              },
+              "unvalidatedItems": {
+                "type": "array",
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "fatal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "acceptedItems": {
+                "type": "array",
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "truncated": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unvalidatedItems": {
+                "type": "array",
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

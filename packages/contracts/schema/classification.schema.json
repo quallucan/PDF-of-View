@@ -1,0 +1,323 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pdf-of-view.invalid/schema/classification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "publicationVenue",
+    "articleForm",
+    "researchNature",
+    "subject"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "publicationVenue": {
+      "$ref": "#/$defs/field"
+    },
+    "articleForm": {
+      "$ref": "#/$defs/field"
+    },
+    "researchNature": {
+      "$ref": "#/$defs/field"
+    },
+    "subject": {
+      "$ref": "#/$defs/field"
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["values", "manual", "conflict", "candidates"],
+      "properties": {
+        "values": {
+          "type": "array",
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "manual": {
+          "type": "boolean"
+        },
+        "conflict": {
+          "type": "boolean"
+        },
+        "candidates": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["recordId", "value", "source"],
+            "properties": {
+              "recordId": {
+                "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "candidateCount",
+            "candidatesTruncated",
+            "sourceValueCount",
+            "sourceValuesTruncated",
+            "valueLimit",
+            "candidateLimit"
+          ],
+          "properties": {
+            "candidateCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "candidatesTruncated": {
+              "type": "boolean"
+            },
+            "sourceValueCount": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sourceValuesTruncated": {
+              "type": "boolean"
+            },
+            "valueLimit": {
+              "const": 1000
+            },
+            "candidateLimit": {
+              "const": 200
+            }
+          }
+        }
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "publicationVenue": {
+          "type": "array",
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "articleForm": {
+          "type": "array",
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "researchNature": {
+          "type": "array",
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "subject": {
+          "type": "array",
+          "maxItems": 1000,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "librarySettings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paperId",
+        "favorite",
+        "deletedAt",
+        "classificationOverrides"
+      ],
+      "properties": {
+        "paperId": {
+          "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+        },
+        "favorite": {
+          "type": "boolean"
+        },
+        "deletedAt": {
+          "anyOf": [
+            {
+              "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "classificationOverrides": {
+          "$ref": "#/$defs/overrides"
+        }
+      }
+    },
+    "candidateItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recordId", "labelIndex", "dimension", "value", "source"],
+      "properties": {
+        "recordId": {
+          "$ref": "https://pdf-of-view.invalid/schema/paper#/$defs/id"
+        },
+        "labelIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9999
+        },
+        "dimension": {
+          "enum": [
+            "publicationVenue",
+            "articleForm",
+            "researchNature",
+            "subject"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "candidatePage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items", "nextCursor"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/candidateItem"
+          }
+        },
+        "nextCursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "analysisLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimension",
+        "rawValue",
+        "normalizedValue",
+        "evidenceBlockIds",
+        "missingEvidenceReason"
+      ],
+      "properties": {
+        "dimension": {
+          "enum": [
+            "venueType",
+            "articleForm",
+            "researchTypes",
+            "disciplines",
+            "topics"
+          ]
+        },
+        "rawValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "normalizedValue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "evidenceBlockIds": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+            "maxLength": 128
+          },
+          "uniqueItems": true
+        },
+        "missingEvidenceReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "analysisDimensions": {
+      "enum": [
+        "venueType",
+        "articleForm",
+        "researchTypes",
+        "disciplines",
+        "topics"
+      ]
+    }
+  }
+}

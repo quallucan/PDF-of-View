@@ -1,0 +1,868 @@
+{
+  "scope": "Synthetic metadata shape controls only; no receipts/results/ledgers/boundary witness or real execution. Not golden/provider-live evidence.",
+  "source": "F02 R1 immutable paired examples, report metadata subset only; test code adjusts synthetic timing and file-index declarations.",
+  "scenarios": [
+    {
+      "id": "single-attempt-nonempty-two-case-report",
+      "value": {
+        "report": {
+          "schemaVersion": 2,
+          "kind": "pov-analysis-evaluation-2",
+          "generator": "F02-self-authored-design-fixture",
+          "mock": true,
+          "evidenceMode": "contract_fixture",
+          "status": "passed",
+          "contractVersion": "pov-analysis-candidate-2",
+          "policyVersion": "pov-analysis-attempt-policy-1",
+          "sourceFingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+          "buildReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "sdkVersion": "1.4.0",
+          "runtime": {
+            "nodeVersion": "v24.22.2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "authorizationRef": "synthetic-authorization.json",
+          "authorizationSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dataset": {
+            "id": "b09-synthetic-annotations-v2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "caseCount": 2,
+            "license": "MIT",
+            "scientificHumanReview": false
+          },
+          "startedAt": "2026-11-15T00:00:00.000Z",
+          "operationsEndedAt": "2026-11-15T00:00:03.000Z",
+          "endedAt": "2026-11-15T00:00:04.000Z",
+          "cases": [
+            {
+              "id": "conference-review",
+              "api": "openai-completions",
+              "startedAt": "2026-11-15T00:00:01.000Z",
+              "operationsEndedAt": "2026-11-15T00:00:04.000Z",
+              "analysisRunId": "synthetic-run",
+              "documentVersionId": "synthetic-doc",
+              "parseArtifactId": "synthetic-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "status": "completed",
+              "resultRef": "conference/result.json",
+              "comparisonRef": "conference/comparison.json",
+              "receiptsRef": "conference/receipts.json",
+              "eventsRef": "conference/events.json",
+              "readbackRef": "conference/readback.json",
+              "ledgerRef": "conference/ledger.json",
+              "ledgerSha256": "8aa8f87c05c984b7817a7d4027df30437395b49593e3bb49e9b0684af2d3ebae",
+              "attemptRefs": [
+                {
+                  "attemptId": "synthetic-run:1",
+                  "attemptIndex": 1,
+                  "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                }
+              ],
+              "usage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "knownSubtotal": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservations": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "comparisonPassed": true,
+              "independentReadback": true,
+              "steps": {
+                "result": {
+                  "state": "available",
+                  "reason": null
+                },
+                "comparison": {
+                  "state": "passed",
+                  "reason": null
+                },
+                "readback": {
+                  "state": "passed",
+                  "reason": null
+                }
+              },
+              "credentialMode": "memory",
+              "keyPreserved": true
+            },
+            {
+              "id": "letter-experiment",
+              "api": "anthropic-messages",
+              "startedAt": "2026-11-15T00:00:01.000Z",
+              "operationsEndedAt": "2026-11-15T00:00:04.000Z",
+              "analysisRunId": "letter-run",
+              "documentVersionId": "letter-doc",
+              "parseArtifactId": "letter-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "status": "completed",
+              "resultRef": "letter/result.json",
+              "comparisonRef": "letter/comparison.json",
+              "receiptsRef": "letter/receipts.json",
+              "eventsRef": "letter/events.json",
+              "readbackRef": "letter/readback.json",
+              "ledgerRef": "letter/ledger.json",
+              "ledgerSha256": "b1b317a1d83fc8e8e72bd4783c9b8bc134ed0322540902f8fbc5f810eb5967e6",
+              "attemptRefs": [
+                {
+                  "attemptId": "letter-run:1",
+                  "attemptIndex": 1,
+                  "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                }
+              ],
+              "usage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "knownSubtotal": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservations": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "comparisonPassed": true,
+              "independentReadback": true,
+              "steps": {
+                "result": {
+                  "state": "available",
+                  "reason": null
+                },
+                "comparison": {
+                  "state": "passed",
+                  "reason": null
+                },
+                "readback": {
+                  "state": "passed",
+                  "reason": null
+                }
+              },
+              "credentialMode": "memory",
+              "keyPreserved": true
+            }
+          ],
+          "totals": {
+            "requests": 4,
+            "toolCalls": 2,
+            "tokens": 200,
+            "costUsd": 0.002
+          },
+          "permissionsClosedAfterOperation": true,
+          "totalsKnown": true,
+          "files": {},
+          "notStartedCases": [],
+          "knownSubtotal": {
+            "requests": 4,
+            "toolCalls": 2,
+            "tokens": 200,
+            "costUsd": 0.002
+          },
+          "reservations": {
+            "requests": 0,
+            "toolCalls": 0,
+            "tokens": 0,
+            "costUsd": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "two-attempt-nonempty-two-case-report",
+      "value": {
+        "report": {
+          "schemaVersion": 2,
+          "kind": "pov-analysis-evaluation-2",
+          "generator": "F02-self-authored-design-fixture",
+          "mock": true,
+          "evidenceMode": "contract_fixture",
+          "status": "passed",
+          "contractVersion": "pov-analysis-candidate-2",
+          "policyVersion": "pov-analysis-attempt-policy-1",
+          "sourceFingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+          "buildReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "sdkVersion": "1.4.0",
+          "runtime": {
+            "nodeVersion": "v24.22.2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "authorizationRef": "synthetic-authorization.json",
+          "authorizationSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dataset": {
+            "id": "b09-synthetic-annotations-v2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "caseCount": 2,
+            "license": "MIT",
+            "scientificHumanReview": false
+          },
+          "startedAt": "2026-11-15T00:00:00.000Z",
+          "operationsEndedAt": "2026-11-15T00:00:03.000Z",
+          "endedAt": "2026-11-15T00:00:04.000Z",
+          "cases": [
+            {
+              "id": "conference-review",
+              "api": "openai-completions",
+              "startedAt": "2026-11-15T00:00:01.000Z",
+              "operationsEndedAt": "2026-11-15T00:00:04.000Z",
+              "analysisRunId": "synthetic-run",
+              "documentVersionId": "synthetic-doc",
+              "parseArtifactId": "synthetic-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "status": "completed",
+              "resultRef": "conference/result.json",
+              "comparisonRef": "conference/comparison.json",
+              "receiptsRef": "conference/receipts.json",
+              "eventsRef": "conference/events.json",
+              "readbackRef": "conference/readback.json",
+              "ledgerRef": "conference/ledger.json",
+              "ledgerSha256": "a77de00c243942638b8c794adc98c39de1364483a5b4577903afcb6712ece001",
+              "attemptRefs": [
+                {
+                  "attemptId": "synthetic-run:1",
+                  "attemptIndex": 1,
+                  "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                },
+                {
+                  "attemptId": "synthetic-run:2",
+                  "attemptIndex": 2,
+                  "receiptDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                }
+              ],
+              "usage": {
+                "requests": 4,
+                "toolCalls": 2,
+                "tokens": 200,
+                "costUsd": 0.002
+              },
+              "knownSubtotal": {
+                "requests": 4,
+                "toolCalls": 2,
+                "tokens": 200,
+                "costUsd": 0.002
+              },
+              "reservations": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "comparisonPassed": true,
+              "independentReadback": true,
+              "steps": {
+                "result": {
+                  "state": "available",
+                  "reason": null
+                },
+                "comparison": {
+                  "state": "passed",
+                  "reason": null
+                },
+                "readback": {
+                  "state": "passed",
+                  "reason": null
+                }
+              },
+              "credentialMode": "memory",
+              "keyPreserved": true
+            },
+            {
+              "id": "letter-experiment",
+              "api": "anthropic-messages",
+              "startedAt": "2026-11-15T00:00:01.000Z",
+              "operationsEndedAt": "2026-11-15T00:00:04.000Z",
+              "analysisRunId": "letter-run",
+              "documentVersionId": "letter-doc",
+              "parseArtifactId": "letter-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "status": "completed",
+              "resultRef": "letter/result.json",
+              "comparisonRef": "letter/comparison.json",
+              "receiptsRef": "letter/receipts.json",
+              "eventsRef": "letter/events.json",
+              "readbackRef": "letter/readback.json",
+              "ledgerRef": "letter/ledger.json",
+              "ledgerSha256": "8270a6857b6c4065c467ecdc01a1518192b48df08365e7ee14488c3debd3a16d",
+              "attemptRefs": [
+                {
+                  "attemptId": "letter-run:1",
+                  "attemptIndex": 1,
+                  "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                },
+                {
+                  "attemptId": "letter-run:2",
+                  "attemptIndex": 2,
+                  "receiptDigest": "2222222222222222222222222222222222222222222222222222222222222222",
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                }
+              ],
+              "usage": {
+                "requests": 4,
+                "toolCalls": 2,
+                "tokens": 200,
+                "costUsd": 0.002
+              },
+              "knownSubtotal": {
+                "requests": 4,
+                "toolCalls": 2,
+                "tokens": 200,
+                "costUsd": 0.002
+              },
+              "reservations": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "comparisonPassed": true,
+              "independentReadback": true,
+              "steps": {
+                "result": {
+                  "state": "available",
+                  "reason": null
+                },
+                "comparison": {
+                  "state": "passed",
+                  "reason": null
+                },
+                "readback": {
+                  "state": "passed",
+                  "reason": null
+                }
+              },
+              "credentialMode": "memory",
+              "keyPreserved": true
+            }
+          ],
+          "totals": {
+            "requests": 8,
+            "toolCalls": 4,
+            "tokens": 400,
+            "costUsd": 0.004
+          },
+          "permissionsClosedAfterOperation": true,
+          "totalsKnown": true,
+          "files": {},
+          "notStartedCases": [],
+          "knownSubtotal": {
+            "requests": 8,
+            "toolCalls": 4,
+            "tokens": 400,
+            "costUsd": 0.004
+          },
+          "reservations": {
+            "requests": 0,
+            "toolCalls": 0,
+            "tokens": 0,
+            "costUsd": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "known-first-unknown-second-receipt-absent",
+      "value": {
+        "report": {
+          "schemaVersion": 2,
+          "kind": "pov-analysis-evaluation-2",
+          "generator": "F02-self-authored-design-fixture",
+          "mock": true,
+          "evidenceMode": "contract_fixture",
+          "status": "failed",
+          "contractVersion": "pov-analysis-candidate-2",
+          "policyVersion": "pov-analysis-attempt-policy-1",
+          "sourceFingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+          "buildReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "sdkVersion": "1.4.0",
+          "runtime": {
+            "nodeVersion": "v24.22.2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "authorizationRef": "synthetic-authorization.json",
+          "authorizationSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dataset": {
+            "id": "b09-synthetic-annotations-v2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "caseCount": 2,
+            "license": "MIT",
+            "scientificHumanReview": false
+          },
+          "startedAt": "2026-11-15T00:00:00.000Z",
+          "operationsEndedAt": "2026-11-15T00:00:03.000Z",
+          "endedAt": "2026-11-15T00:00:04.000Z",
+          "cases": [
+            {
+              "id": "conference-review",
+              "api": "openai-completions",
+              "startedAt": "2026-11-15T00:00:01.000Z",
+              "operationsEndedAt": "2026-11-15T00:00:04.000Z",
+              "analysisRunId": "synthetic-run",
+              "documentVersionId": "synthetic-doc",
+              "parseArtifactId": "synthetic-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "status": "failed",
+              "resultRef": "conference/result.json",
+              "comparisonRef": "conference/comparison.json",
+              "receiptsRef": "conference/receipts.json",
+              "eventsRef": "conference/events.json",
+              "readbackRef": "conference/readback.json",
+              "ledgerRef": "conference/ledger.json",
+              "ledgerSha256": "8c2da2702cfc4614c1929cdbfc6c202ea10958de6f570a57a2e5e4c87326b25e",
+              "attemptRefs": [
+                {
+                  "attemptId": "synthetic-run:1",
+                  "attemptIndex": 1,
+                  "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                },
+                {
+                  "attemptId": "synthetic-run:2",
+                  "attemptIndex": 2,
+                  "receiptDigest": null,
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                }
+              ],
+              "usage": null,
+              "knownSubtotal": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservations": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 150,
+                "costUsd": 0.002
+              },
+              "comparisonPassed": true,
+              "independentReadback": true,
+              "steps": {
+                "result": {
+                  "state": "available",
+                  "reason": null
+                },
+                "comparison": {
+                  "state": "passed",
+                  "reason": null
+                },
+                "readback": {
+                  "state": "passed",
+                  "reason": null
+                }
+              },
+              "credentialMode": "memory",
+              "keyPreserved": true
+            }
+          ],
+          "totals": null,
+          "permissionsClosedAfterOperation": true,
+          "totalsKnown": false,
+          "files": {},
+          "notStartedCases": [
+            {
+              "id": "letter-experiment",
+              "reason": "prior_failure"
+            }
+          ],
+          "knownSubtotal": {
+            "requests": 2,
+            "toolCalls": 1,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          "reservations": {
+            "requests": 2,
+            "toolCalls": 1,
+            "tokens": 150,
+            "costUsd": 0.002
+          }
+        }
+      }
+    },
+    {
+      "id": "first-attempt-no-receipt-comparison-not-reached",
+      "value": {
+        "report": {
+          "schemaVersion": 2,
+          "kind": "pov-analysis-evaluation-2",
+          "generator": "F02-self-authored-design-fixture",
+          "mock": true,
+          "evidenceMode": "contract_fixture",
+          "status": "failed",
+          "contractVersion": "pov-analysis-candidate-2",
+          "policyVersion": "pov-analysis-attempt-policy-1",
+          "sourceFingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+          "buildReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "sdkVersion": "1.4.0",
+          "runtime": {
+            "nodeVersion": "v24.22.2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "authorizationRef": "synthetic-authorization.json",
+          "authorizationSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dataset": {
+            "id": "b09-synthetic-annotations-v2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "caseCount": 2,
+            "license": "MIT",
+            "scientificHumanReview": false
+          },
+          "startedAt": "2026-11-15T00:00:00.000Z",
+          "operationsEndedAt": "2026-11-15T00:00:03.000Z",
+          "endedAt": "2026-11-15T00:00:04.000Z",
+          "cases": [
+            {
+              "id": "conference-review",
+              "api": "openai-completions",
+              "startedAt": "2026-11-15T00:00:01.000Z",
+              "operationsEndedAt": "2026-11-15T00:00:04.000Z",
+              "analysisRunId": "synthetic-run",
+              "documentVersionId": "synthetic-doc",
+              "parseArtifactId": "synthetic-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "status": "failed",
+              "resultRef": null,
+              "comparisonRef": null,
+              "receiptsRef": null,
+              "eventsRef": null,
+              "readbackRef": null,
+              "ledgerRef": "conference/ledger.json",
+              "ledgerSha256": "17ce3d1fa146b5727f9f29cca43109f9ce29ad424e19d8f2b5e9b165b19a1ca5",
+              "attemptRefs": [
+                {
+                  "attemptId": "synthetic-run:1",
+                  "attemptIndex": 1,
+                  "receiptDigest": null,
+                  "eventsDigest": null
+                }
+              ],
+              "usage": null,
+              "knownSubtotal": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "reservations": {
+                "requests": 1,
+                "toolCalls": 0,
+                "tokens": 150,
+                "costUsd": 0.001
+              },
+              "comparisonPassed": null,
+              "independentReadback": null,
+              "steps": {
+                "result": {
+                  "state": "failed",
+                  "reason": "host_rejected"
+                },
+                "comparison": {
+                  "state": "not_reached",
+                  "reason": "prior_stage_failed"
+                },
+                "readback": {
+                  "state": "not_reached",
+                  "reason": "prior_stage_failed"
+                }
+              },
+              "credentialMode": "memory",
+              "keyPreserved": true
+            }
+          ],
+          "totals": null,
+          "permissionsClosedAfterOperation": true,
+          "totalsKnown": false,
+          "files": {},
+          "notStartedCases": [
+            {
+              "id": "letter-experiment",
+              "reason": "prior_failure"
+            }
+          ],
+          "knownSubtotal": {
+            "requests": 0,
+            "toolCalls": 0,
+            "tokens": 0,
+            "costUsd": 0
+          },
+          "reservations": {
+            "requests": 1,
+            "toolCalls": 0,
+            "tokens": 150,
+            "costUsd": 0.001
+          }
+        }
+      }
+    },
+    {
+      "id": "comparison-not-reached-with-result-preserved",
+      "value": {
+        "report": {
+          "schemaVersion": 2,
+          "kind": "pov-analysis-evaluation-2",
+          "generator": "F02-self-authored-design-fixture",
+          "mock": true,
+          "evidenceMode": "contract_fixture",
+          "status": "failed",
+          "contractVersion": "pov-analysis-candidate-2",
+          "policyVersion": "pov-analysis-attempt-policy-1",
+          "sourceFingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+          "buildReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "sdkVersion": "1.4.0",
+          "runtime": {
+            "nodeVersion": "v24.22.2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "authorizationRef": "synthetic-authorization.json",
+          "authorizationSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dataset": {
+            "id": "b09-synthetic-annotations-v2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "caseCount": 2,
+            "license": "MIT",
+            "scientificHumanReview": false
+          },
+          "startedAt": "2026-11-15T00:00:00.000Z",
+          "operationsEndedAt": "2026-11-15T00:00:03.000Z",
+          "endedAt": "2026-11-15T00:00:04.000Z",
+          "cases": [
+            {
+              "id": "conference-review",
+              "api": "openai-completions",
+              "startedAt": "2026-11-15T00:00:01.000Z",
+              "operationsEndedAt": "2026-11-15T00:00:04.000Z",
+              "analysisRunId": "synthetic-run",
+              "documentVersionId": "synthetic-doc",
+              "parseArtifactId": "synthetic-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "status": "failed",
+              "resultRef": "conference/result.json",
+              "comparisonRef": null,
+              "receiptsRef": "conference/receipts.json",
+              "eventsRef": "conference/events.json",
+              "readbackRef": null,
+              "ledgerRef": "conference/ledger.json",
+              "ledgerSha256": "8aa8f87c05c984b7817a7d4027df30437395b49593e3bb49e9b0684af2d3ebae",
+              "attemptRefs": [
+                {
+                  "attemptId": "synthetic-run:1",
+                  "attemptIndex": 1,
+                  "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                }
+              ],
+              "usage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "knownSubtotal": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservations": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "comparisonPassed": null,
+              "independentReadback": null,
+              "steps": {
+                "result": {
+                  "state": "available",
+                  "reason": null
+                },
+                "comparison": {
+                  "state": "not_reached",
+                  "reason": "prior_stage_failed"
+                },
+                "readback": {
+                  "state": "not_reached",
+                  "reason": "prior_stage_failed"
+                }
+              },
+              "credentialMode": "memory",
+              "keyPreserved": true
+            }
+          ],
+          "totals": {
+            "requests": 2,
+            "toolCalls": 1,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          "permissionsClosedAfterOperation": true,
+          "totalsKnown": true,
+          "files": {},
+          "notStartedCases": [
+            {
+              "id": "letter-experiment",
+              "reason": "prior_failure"
+            }
+          ],
+          "knownSubtotal": {
+            "requests": 2,
+            "toolCalls": 1,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          "reservations": {
+            "requests": 0,
+            "toolCalls": 0,
+            "tokens": 0,
+            "costUsd": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "independent-readback-failed",
+      "value": {
+        "report": {
+          "schemaVersion": 2,
+          "kind": "pov-analysis-evaluation-2",
+          "generator": "F02-self-authored-design-fixture",
+          "mock": true,
+          "evidenceMode": "contract_fixture",
+          "status": "failed",
+          "contractVersion": "pov-analysis-candidate-2",
+          "policyVersion": "pov-analysis-attempt-policy-1",
+          "sourceFingerprint": "1111111111111111111111111111111111111111111111111111111111111111",
+          "buildReceiptSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "sdkVersion": "1.4.0",
+          "runtime": {
+            "nodeVersion": "v24.22.2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "authorizationRef": "synthetic-authorization.json",
+          "authorizationSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "dataset": {
+            "id": "b09-synthetic-annotations-v2",
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "caseCount": 2,
+            "license": "MIT",
+            "scientificHumanReview": false
+          },
+          "startedAt": "2026-11-15T00:00:00.000Z",
+          "operationsEndedAt": "2026-11-15T00:00:03.000Z",
+          "endedAt": "2026-11-15T00:00:04.000Z",
+          "cases": [
+            {
+              "id": "conference-review",
+              "api": "openai-completions",
+              "startedAt": "2026-11-15T00:00:01.000Z",
+              "operationsEndedAt": "2026-11-15T00:00:04.000Z",
+              "analysisRunId": "synthetic-run",
+              "documentVersionId": "synthetic-doc",
+              "parseArtifactId": "synthetic-parse",
+              "pdfSha256": "1111111111111111111111111111111111111111111111111111111111111111",
+              "status": "failed",
+              "resultRef": "conference/result.json",
+              "comparisonRef": "conference/comparison.json",
+              "receiptsRef": "conference/receipts.json",
+              "eventsRef": "conference/events.json",
+              "readbackRef": "conference/readback.json",
+              "ledgerRef": "conference/ledger.json",
+              "ledgerSha256": "8aa8f87c05c984b7817a7d4027df30437395b49593e3bb49e9b0684af2d3ebae",
+              "attemptRefs": [
+                {
+                  "attemptId": "synthetic-run:1",
+                  "attemptIndex": 1,
+                  "receiptDigest": "1111111111111111111111111111111111111111111111111111111111111111",
+                  "eventsDigest": "1111111111111111111111111111111111111111111111111111111111111111"
+                }
+              ],
+              "usage": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "knownSubtotal": {
+                "requests": 2,
+                "toolCalls": 1,
+                "tokens": 100,
+                "costUsd": 0.001
+              },
+              "reservations": {
+                "requests": 0,
+                "toolCalls": 0,
+                "tokens": 0,
+                "costUsd": 0
+              },
+              "comparisonPassed": true,
+              "independentReadback": false,
+              "steps": {
+                "result": {
+                  "state": "available",
+                  "reason": null
+                },
+                "comparison": {
+                  "state": "passed",
+                  "reason": null
+                },
+                "readback": {
+                  "state": "failed",
+                  "reason": "readback_failed"
+                }
+              },
+              "credentialMode": "memory",
+              "keyPreserved": true
+            }
+          ],
+          "totals": {
+            "requests": 2,
+            "toolCalls": 1,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          "permissionsClosedAfterOperation": true,
+          "totalsKnown": true,
+          "files": {},
+          "notStartedCases": [
+            {
+              "id": "letter-experiment",
+              "reason": "prior_failure"
+            }
+          ],
+          "knownSubtotal": {
+            "requests": 2,
+            "toolCalls": 1,
+            "tokens": 100,
+            "costUsd": 0.001
+          },
+          "reservations": {
+            "requests": 0,
+            "toolCalls": 0,
+            "tokens": 0,
+            "costUsd": 0
+          }
+        }
+      }
+    }
+  ]
+}

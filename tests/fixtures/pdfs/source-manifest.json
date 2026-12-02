@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/generate-parser-fixtures.mjs",
+  "generatorSha256": "7149173a5dafe0cd184b1b64b850cf0ca8e7eb142b037954827b5a13238e5c48",
+  "generatedContentTime": "2024-01-01T00:00:00.000Z",
+  "sourcePolicy": "All content invented here, no real papers/private material. Standard Base14 font names reference reader fonts; no redistributed font program is embedded. PNG is generated from our pixel pattern. RC4 is only a deterministic legacy fixture constructor, not an application encryption recommendation. Expected anchors are input baselines, not verified glyph ink bounds. Initial synthetic controls do not establish50-60-paper/300-fact quality.",
+  "records": [
+    {
+      "id": "single-column",
+      "file": "single-column.pdf",
+      "sha256": "7f7def7bec739074223e2ebd5e04a943aef9c08cd34df525a563f5a3331834e0",
+      "byteLength": 1681,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Single-column page and known baseline anchors",
+      "expected": {
+        "status": "completed",
+        "pageCount": 1,
+        "readingOrder": [
+          "Single column title",
+          "Line one evidence",
+          "Line two evidence"
+        ],
+        "anchors": [
+          {
+            "text": "Line one evidence",
+            "pageIndex": 0,
+            "x": 30,
+            "y": 210
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-column",
+      "file": "two-column.pdf",
+      "sha256": "7b3a077f1ab6c27bb46652fef1819eeea1258661940ea0f1bb7e4f6281e80e58",
+      "byteLength": 1854,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Intentionally interleaved content stream, two columns not row interleaving",
+      "expected": {
+        "status": "completed",
+        "pageCount": 1,
+        "layout": "two_column",
+        "readingOrder": [
+          "Two-column title",
+          "Left first evidence",
+          "Left second evidence",
+          "Left third evidence",
+          "Right first evidence",
+          "Right second evidence",
+          "Right third evidence"
+        ]
+      }
+    },
+    {
+      "id": "rotation-0",
+      "file": "rotation-0.pdf",
+      "sha256": "e39123831f1460d5bc7993de89c5bcd1fb43dfb2e867053722de438190966b68",
+      "byteLength": 1618,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Known negative origins, intersected crop, intrinsic rotation and UserUnit2",
+      "expected": {
+        "status": "completed",
+        "pageCount": 1,
+        "rotation": 0,
+        "userUnit": 2,
+        "viewBox": [-80, -30, 320, 270],
+        "readingOrder": ["Known rotated evidence"],
+        "anchors": [
+          {
+            "text": "Known rotated evidence",
+            "pageIndex": 0,
+            "x": 0,
+            "y": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "rotation-90",
+      "file": "rotation-90.pdf",
+      "sha256": "17fc3283155eacf2b878b2928aa70a0d3ed4e8913e98477a322c69f681e444bf",
+      "byteLength": 1623,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Known negative origins, intersected crop, intrinsic rotation and UserUnit2",
+      "expected": {
+        "status": "completed",
+        "pageCount": 1,
+        "rotation": 90,
+        "userUnit": 2,
+        "viewBox": [-80, -30, 320, 270],
+        "readingOrder": ["Known rotated evidence"],
+        "anchors": [
+          {
+            "text": "Known rotated evidence",
+            "pageIndex": 0,
+            "x": 0,
+            "y": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "rotation-180",
+      "file": "rotation-180.pdf",
+      "sha256": "4b20b4ac053dc6dc94fc8dbb0734bcf74eb5aad3cdfe95d89769430db16ce2a7",
+      "byteLength": 1628,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Known negative origins, intersected crop, intrinsic rotation and UserUnit2",
+      "expected": {
+        "status": "completed",
+        "pageCount": 1,
+        "rotation": 180,
+        "userUnit": 2,
+        "viewBox": [-80, -30, 320, 270],
+        "readingOrder": ["Known rotated evidence"],
+        "anchors": [
+          {
+            "text": "Known rotated evidence",
+            "pageIndex": 0,
+            "x": 0,
+            "y": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "rotation-270",
+      "file": "rotation-270.pdf",
+      "sha256": "c3f1470e813806be1aab7f79ab2bd2572420f99cfc3bcddf68a1609a7f0045a6",
+      "byteLength": 1628,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Known negative origins, intersected crop, intrinsic rotation and UserUnit2",
+      "expected": {
+        "status": "completed",
+        "pageCount": 1,
+        "rotation": 270,
+        "userUnit": 2,
+        "viewBox": [-80, -30, 320, 270],
+        "readingOrder": ["Known rotated evidence"],
+        "anchors": [
+          {
+            "text": "Known rotated evidence",
+            "pageIndex": 0,
+            "x": 0,
+            "y": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "multi-page",
+      "file": "multi-page.pdf",
+      "sha256": "29222a1ec5dcc84ff70916290b4299216c153f6f8011f62c50f06d88ecdda6a6",
+      "byteLength": 2408,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Zero-based actual page sequence",
+      "expected": {
+        "status": "completed",
+        "pageCount": 3,
+        "readingOrder": [
+          "Page zero evidence",
+          "Page one evidence",
+          "Page two evidence"
+        ]
+      }
+    },
+    {
+      "id": "raster-no-text",
+      "file": "raster-no-text.pdf",
+      "sha256": "9fba194c7e3e715d909fe107310ba283f264713a124d120a01ecd3230637e57b",
+      "byteLength": 1728,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Own generated raster without an extractable text layer; no OCR",
+      "expected": {
+        "status": "no_text",
+        "pageCount": 1,
+        "readingOrder": []
+      }
+    },
+    {
+      "id": "ambiguous-table",
+      "file": "ambiguous-table.pdf",
+      "sha256": "e6255ee7cdf6cb588ed3ce4a9a79e33a944bb9a7f66cbbabb3aefbb150027260",
+      "byteLength": 1862,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Repeated four-cell rows; raw text is retained but page-only downgrade, not table reconstruction",
+      "expected": {
+        "status": "completed",
+        "pageCount": 1,
+        "layout": "ambiguous",
+        "coordinateQuality": "page_only",
+        "readingOrder": [
+          "Cell-A1",
+          "Cell-B1",
+          "Cell-C1",
+          "Cell-D1",
+          "Cell-A2",
+          "Cell-B2",
+          "Cell-C2",
+          "Cell-D2"
+        ]
+      }
+    },
+    {
+      "id": "five-pages",
+      "file": "five-pages.pdf",
+      "sha256": "c90ae394c215f2b51c6ecd00f54ab871d678c95e57ef8aa86322b1f014614282",
+      "byteLength": 3239,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Actual page count guard fixture",
+      "expected": {
+        "status": "completed",
+        "pageCount": 5,
+        "readingOrder": [
+          "Budget page 0",
+          "Budget page 1",
+          "Budget page 2",
+          "Budget page 3",
+          "Budget page 4"
+        ]
+      }
+    },
+    {
+      "id": "long-text",
+      "file": "long-text.pdf",
+      "sha256": "56666ce473089be0b0a24c923728f0745222e812c37de608ca71fdce2844da4a",
+      "byteLength": 1531,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "No silent truncation when configured text/block quotas are exceeded",
+      "expected": {
+        "status": "completed",
+        "pageCount": 1,
+        "readingOrder": [
+          "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+        ]
+      }
+    },
+    {
+      "id": "encrypted",
+      "file": "encrypted.pdf",
+      "sha256": "9367c9a9c4907e970161ec37f81cd82d6399ca90381aa55fbbd7a792c5a5bed9",
+      "byteLength": 917,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Own standard40-bit RC4 PDF, requires nonempty fixture-only password; parser must not attempt unlock",
+      "expected": {
+        "errorCode": "ENCRYPTED_PDF"
+      }
+    },
+    {
+      "id": "damaged",
+      "file": "damaged.pdf",
+      "sha256": "02da5a89eb79273c327a5772ac0caacea3af6b54fb30f3f521d0cca1131248b6",
+      "byteLength": 41,
+      "source": "generated_by_repository_no_external_paper",
+      "license": "MIT-own-synthetic-content-base14-font-references-only",
+      "purpose": "Deliberately invalid owned PDF structure, not a recoverable truncation",
+      "expected": {
+        "errorCode": "INVALID_PDF"
+      }
+    }
+  ]
+}

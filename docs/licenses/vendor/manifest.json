@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "allowedSpdx": [
+    "MIT",
+    "ISC",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "BSD-2-Clause",
+    "0BSD",
+    "Unlicense",
+    "BlueOak-1.0.0",
+    "(MIT AND Zlib)"
+  ],
+  "runtimeSubsets": {
+    "pdfjs-dist@6.5.438": "pdfjs-6.5.438-runtime.json"
+  },
+  "supplements": {
+    "pdfjs-dist@6.5.438": [
+      "pdfjs-6.5.438-Apache-2.0-LICENSE.txt",
+      "pdfjs-6.5.438-Adobe-CMaps-LICENSE.txt",
+      "pdfjs-6.5.438-Foxit-LICENSE.txt",
+      "core-js-3.51.0-LICENSE.txt"
+    ],
+    "pako@1.0.11": ["pako-1.0.11-zlib-NOTICE.txt"],
+    "standardwebhooks@1.1.1": ["standard-webhooks-b4d2c14fc5b4-LICENSE.txt"],
+    "@aws-sdk/client-bedrock-runtime@3.1127.0": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/core@3.979.1": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/credential-provider-env@3.972.80": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/credential-provider-http@3.972.82": [
+      "aws-Apache-2.0-LICENSE.txt"
+    ],
+    "@aws-sdk/credential-provider-ini@3.973.25": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/credential-provider-login@3.972.87": [
+      "aws-Apache-2.0-LICENSE.txt"
+    ],
+    "@aws-sdk/credential-provider-node@3.972.92": [
+      "aws-Apache-2.0-LICENSE.txt"
+    ],
+    "@aws-sdk/credential-provider-process@3.972.80": [
+      "aws-Apache-2.0-LICENSE.txt"
+    ],
+    "@aws-sdk/credential-provider-sso@3.973.24": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/token-providers@3.1161.0": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/credential-provider-web-identity@3.972.86": [
+      "aws-Apache-2.0-LICENSE.txt"
+    ],
+    "@aws-sdk/eventstream-handler-node@3.972.40": [
+      "aws-Apache-2.0-LICENSE.txt"
+    ],
+    "@aws-sdk/middleware-eventstream@3.972.36": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/middleware-websocket@3.972.62": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/nested-clients@3.997.54": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/signature-v4-multi-region@3.996.51": [
+      "aws-Apache-2.0-LICENSE.txt"
+    ],
+    "@aws-sdk/token-providers@3.1127.0": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/types@3.975.0": ["aws-Apache-2.0-LICENSE.txt"],
+    "@aws-sdk/xml-builder@3.972.42": ["aws-Apache-2.0-LICENSE.txt"],
+    "@earendil-works/pi-agent-core@1.4.0": ["pi-1.4.0-LICENSE.txt"],
+    "@earendil-works/pi-ai@1.4.0": ["pi-1.4.0-LICENSE.txt"],
+    "@earendil-works/pi-codemode@1.4.0": ["pi-1.4.0-LICENSE.txt"],
+    "@earendil-works/pi-coding-agent@1.4.0": ["pi-1.4.0-LICENSE.txt"],
+    "@earendil-works/pi-mcp@1.4.0": ["pi-1.4.0-LICENSE.txt"],
+    "@earendil-works/pi-telemetry@1.4.0": ["pi-1.4.0-LICENSE.txt"],
+    "@earendil-works/pi-tui@1.4.0": ["pi-1.4.0-LICENSE.txt"],
+    "@pdf-of-view/agent-worker@0.1.0": ["project-MIT-LICENSE.txt"],
+    "@pdf-of-view/contracts@0.1.0": ["project-MIT-LICENSE.txt"],
+    "@pdf-of-view/host@0.1.0": ["project-MIT-LICENSE.txt"],
+    "@pdf-of-view/parser-worker@0.1.0": ["project-MIT-LICENSE.txt"],
+    "data-uri-to-buffer@4.0.1": ["proxy-data-uri-LICENSE.txt"],
+    "proxy-agent-negotiate@1.1.0": ["proxy-agent-common-LICENSE.txt"]
+  },
+  "sources": [
+    {
+      "file": "pdfjs-6.5.438-runtime.json",
+      "sourcePackage": "pdfjs-dist@6.5.438",
+      "meaning": "Exact unmodified text-only JS/Adobe CMap/Foxit BSD subset plus embedded core-js MIT notice; per-file hashes/source notices are inside this manifest. Liberation GPL fonts, rendering WASM/ICC/UI and optional native canvas are excluded, not relicensed. Packaging enforcement and B05 independent review required."
+    },
+    {
+      "file": "pako-1.0.11-zlib-NOTICE.txt",
+      "sourcePackage": "pako@1.0.11",
+      "sourceFile": "lib/zlib/inflate.js",
+      "sha256": "f9807bc6a307704bb11ece7cabd21d002d077b34e8c2e774be2497a83d90ff73",
+      "meaning": "Retain actual Zlib copyright/conditions alongside package MIT license; source headers copied unchanged; pure-JS PDF preflight admission, not root MIT relicensing"
+    },
+    {
+      "name": "standardwebhooks",
+      "version": "1.1.1",
+      "source": "https://raw.githubusercontent.com/standard-webhooks/standard-webhooks/b4d2c14fc5b4ccff3ff271e3b087dff812254c59/LICENSE",
+      "gitHead": "b4d2c14fc5b4ccff3ff271e3b087dff812254c59",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "file": "standard-webhooks-b4d2c14fc5b4-LICENSE.txt"
+    },
+    {
+      "file": "pi-1.4.0-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/4a080252f06caf63a525d7873c5d94d3c23887e0/LICENSE",
+      "sha256": "0457f5bcec3b3b211605dfb5d1a49042fd638f3686a410fe099c24a25af13c48"
+    },
+    {
+      "file": "proxy-data-uri-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/TooTallNate/proxy-agents/84e41e433b422cbe9f073952d8e16052eb9b0251/packages/data-uri-to-buffer/LICENSE",
+      "sha256": "29308c08926e2139ce2c6dc389fc7d6ac801927df4941c19fa92de4a8b18da12"
+    },
+    {
+      "file": "proxy-agent-common-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/TooTallNate/proxy-agents/84e41e433b422cbe9f073952d8e16052eb9b0251/packages/agent-base/LICENSE",
+      "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a"
+    },
+    {
+      "file": "aws-Apache-2.0-LICENSE.txt",
+      "sourcePackage": "@aws-sdk/types@3.975.0",
+      "meaning": "Canonical Apache2 terms from same upstream SDK, not assertion that omitted per-package notice was shipped"
+    },
+    {
+      "file": "project-MIT-LICENSE.txt",
+      "source": "LICENSE",
+      "meaning": "Own private workspaces only; original copyright unchanged"
+    }
+  ],
+  "unresolved": [],
+  "meaning": "Supplement actual MIT/Apache terms for declared npm licenses; common-text provenance disclosed, native/system components remain separately disclosed; subject to independent review"
+}
